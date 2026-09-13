@@ -135,6 +135,20 @@ const DEFAULT_CONTACT_COPY = Object.freeze({
 const getContactCopy = (interest) => CONTACT_COPY[interest] ?? DEFAULT_CONTACT_COPY;
 
 export const buildRespondentEmail = ({ formType, name, interest }) => {
+  if (formType === 'community') {
+    const rawFirstName = firstNameFrom(name);
+    const greeting = rawFirstName ? `Olá, ${rawFirstName}.` : 'Olá.';
+    return {
+      subject: 'Você faz parte da Comunidade — Fernando Parreiras',
+      html: baseEmail({
+        preheader: 'Seu cadastro na Comunidade está confirmado.',
+        title: 'Comunidade Fernando Parreiras',
+        body: `<p style="margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#D8FF57">Cadastro confirmado</p><h1 style="margin:0 0 18px;font-size:27px;line-height:1.25;color:#FFFFFF">Você faz parte da Comunidade.</h1><p style="margin:0 0 13px;color:#FFFFFF;font-size:15px;font-weight:700;line-height:1.7">${escapeHtml(greeting)}</p><p style="margin:0 0 22px;color:#C9CBCE;font-size:14px;line-height:1.75">Que bom ter você por aqui. Sempre que houver uma ideia, artigo ou oportunidade de carreira que mereça chegar até você, este será o nosso ponto de encontro.</p>${button('Explorar artigos', 'https://fernandoparreiras.com.br/artigos')}<p style="margin:24px 0 0;color:#85888C;font-size:11px;line-height:1.6">Se não foi você, responda a este e-mail. Você pode solicitar o cancelamento do recebimento a qualquer momento.</p>`,
+      }),
+      text: `${greeting}\n\nVocê faz parte da Comunidade.\n\nQue bom ter você por aqui. Sempre que houver uma ideia, artigo ou oportunidade de carreira que mereça chegar até você, este será o nosso ponto de encontro.\n\nArtigos: https://fernandoparreiras.com.br/artigos\nPrivacidade: https://fernandoparreiras.com.br/privacidade`,
+    };
+  }
+
   if (formType === 'newsletter') {
     return {
       subject: 'Sua inscrição na Carta do Fernando está confirmada',
@@ -167,17 +181,25 @@ export const buildRespondentEmail = ({ formType, name, interest }) => {
 
 export const buildInternalEmail = ({ reference, formType, email, name, interest, company, role, phone, message, sourcePath }) => {
   const copy = getContactCopy(interest);
-  const title = formType === 'newsletter' ? 'Nova inscrição — Carta do Fernando' : `Novo contato — ${copy.label}`;
+  const title = formType === 'newsletter'
+    ? 'Nova inscrição — Carta do Fernando'
+    : formType === 'community'
+      ? 'Novo membro — Comunidade Fernando Parreiras'
+      : `Novo contato — ${copy.label}`;
   const contactIdentity = subjectText(name || email, 80);
   const rows = [
     ['Referência', reference], ['Origem', sourcePath], ['Nome', name || 'Não informado'],
-    ['E-mail', email], ['Telefone', phone || 'Não informado'], ['Interesse', formType === 'newsletter' ? interest : copy.label],
+    ['E-mail', email], ['Telefone', phone || 'Não informado'], ['Interesse', formType === 'newsletter' ? interest : formType === 'community' ? 'Comunidade Fernando Parreiras' : copy.label],
     ['Empresa', company || 'Não informado'], ['Cargo ou atuação', role || 'Não informado'], ['Contexto', message || 'Não informado'],
   ];
   const htmlRows = rows.map(([label, value]) => `<tr><td style="padding:10px 8px;color:#85888C;vertical-align:top;border-bottom:1px solid #252725">${escapeHtml(label)}</td><td style="padding:10px 8px;color:#FFFFFF;white-space:pre-wrap;border-bottom:1px solid #252725">${escapeHtml(value)}</td></tr>`).join('');
-  const responseButton = formType === 'contact' ? `${button('Responder ao contato', `mailto:${email}`)}<div style="height:20px;line-height:20px">&nbsp;</div>` : '';
+  const responseButton = formType !== 'newsletter' ? `${button('Responder ao contato', `mailto:${email}`)}<div style="height:20px;line-height:20px">&nbsp;</div>` : '';
   return {
-    subject: formType === 'newsletter' ? `[${reference}] ${title}` : `[${reference}] ${copy.label} — ${contactIdentity}`,
+    subject: formType === 'newsletter'
+      ? `[${reference}] ${title}`
+      : formType === 'community'
+        ? `[${reference}] Comunidade — ${contactIdentity}`
+        : `[${reference}] ${copy.label} — ${contactIdentity}`,
     html: baseEmail({
       preheader: `${title}: ${contactIdentity}`,
       title,

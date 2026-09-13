@@ -95,6 +95,23 @@ export const parseLeadRequest = (value) => {
     };
   }
 
+  if (formType === 'community') {
+    if (sourcePath !== '/') throw new Error('invalid_payload');
+    return {
+      formType,
+      name: clean(value.name, 120),
+      email,
+      phone: '',
+      company: '',
+      role: '',
+      interest: 'comunidade',
+      urgency: '',
+      message: 'Inscrição na Comunidade Fernando Parreiras',
+      sourcePath,
+      attribution: normalizeAttribution(value.attribution),
+    };
+  }
+
   throw new Error('invalid_payload');
 };
 

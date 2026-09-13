@@ -9,7 +9,7 @@ import { buildInternalEmail, buildRespondentEmail } from '../netlify/functions/_
 const submissionId = '123e4567-e89b-42d3-a456-426614174000';
 const submittedAt = '2026-09-09T12:00:00.000Z';
 
-test('maps commercial and newsletter origins to the Base44 contract', () => {
+test('maps commercial, newsletter and community origins to the Base44 contract', () => {
   const contact = buildFernandoCrmPayload({
     submissionId,
     submittedAt,
@@ -33,6 +33,16 @@ test('maps commercial and newsletter origins to the Base44 contract', () => {
     message: 'Inscrição na Carta do Fernando',
     sourcePath: '/artigos/uma-leitura-exemplo',
   });
+  const community = buildFernandoCrmPayload({
+    submissionId,
+    submittedAt,
+    formType: 'community',
+    name: '',
+    email: 'community@example.com',
+    interest: 'comunidade',
+    message: 'Inscrição na Comunidade Fernando Parreiras',
+    sourcePath: '/',
+  });
 
   assert.equal(contact.public_reference, 'FP-123E4567');
   assert.equal(contact.source.site, 'fernandoparreiras.com.br');
@@ -44,6 +54,10 @@ test('maps commercial and newsletter origins to the Base44 contract', () => {
   assert.equal(newsletter.source.form_type, 'fernando-newsletter');
   assert.equal(newsletter.source.route_type, 'content');
   assert.equal(newsletter.consent.scope, 'newsletter_subscription');
+  assert.equal(community.source.form_type, 'fernando-community');
+  assert.equal(community.source.form_variant, 'modal');
+  assert.equal(community.contact.full_name, 'Membro da Comunidade');
+  assert.equal(community.consent.scope, 'community_content_and_career');
 });
 
 test('validates explicit consent and the route/form matrix', () => {
@@ -74,6 +88,16 @@ test('validates explicit consent and the route/form matrix', () => {
     contact.message,
     'Momento: Próximos 30–60 dias\nQuero estruturar os próximos passos da minha transição profissional.',
   );
+
+  const community = parseLeadRequest({
+    formType: 'community',
+    name: 'Ana Example',
+    email: 'ana@example.com',
+    sourcePath: '/',
+    consent: true,
+  });
+  assert.equal(community.interest, 'comunidade');
+  assert.equal(community.message, 'Inscrição na Comunidade Fernando Parreiras');
 });
 
 test('sends internal email, respondent confirmation and signed Base44 lead', async (t) => {
@@ -150,6 +174,7 @@ test('sends internal email, respondent confirmation and signed Base44 lead', asy
 test('provides branded, distinct respondent copies with useful links', () => {
   const contact = buildRespondentEmail({ formType: 'contact', name: '<Ana>', interest: 'palestra' });
   const newsletter = buildRespondentEmail({ formType: 'newsletter', name: '' });
+  const community = buildRespondentEmail({ formType: 'community', name: 'Ana Example' });
 
   assert.equal(contact.subject, 'Ana, uma conversa capaz de mover pessoas');
   assert.match(contact.html, /Fernando <span style="color:#D8FF57">Parreiras<\/span>/);
@@ -172,6 +197,9 @@ test('provides branded, distinct respondent copies with useful links', () => {
   ]) assert.match(contact.html, new RegExp(url.replace(/[./]/g, '\\$&')));
   assert.match(newsletter.subject, /Carta do Fernando/);
   assert.match(newsletter.html, /fernandoparreiras\.com\.br\/artigos/);
+  assert.equal(community.subject, 'Você faz parte da Comunidade — Fernando Parreiras');
+  assert.match(community.html, /Olá, Ana\./);
+  assert.match(community.html, /Você faz parte da Comunidade/);
 });
 
 test('tailors contact subject, promise and call to action to every form intent', () => {

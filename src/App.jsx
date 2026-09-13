@@ -5,6 +5,7 @@ import About from '@/components/About';
 import Books from '@/components/Books';
 import Businesses from '@/components/Businesses';
 import CaseStudies from '@/components/CaseStudies';
+import CommunityModal from '@/components/CommunityModal';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -103,6 +104,7 @@ function SiteRoutes() {
       </div>
       {!isAcademyLanding && <Footer />}
       {showMobileCommercialCta && <MobileCommercialCTA />}
+      {!isAcademyLanding && <CommunityModal />}
     </div>
   );
 }

@@ -42,6 +42,21 @@ const sourceDescriptor = ({ formType, sourcePath, interest }) => {
     };
   }
 
+  if (formType === 'community' && sourcePath === '/') {
+    return {
+      route: sourcePath,
+      routeType: 'home',
+      formType: 'fernando-community',
+      formVariant: 'modal',
+      formVersion: 'fernando-community.v1',
+      formName: 'Comunidade — Captura inicial',
+      offerKey: 'fernando:community',
+      offerLabel: 'Comunidade Fernando Parreiras',
+      consentScope: 'community_content_and_career',
+      consentVersion: 'fernando-community-2026-09-12',
+    };
+  }
+
   throw new Error('invalid_base44_crm_form_route');
 };
 
@@ -69,7 +84,9 @@ export const buildFernandoCrmPayload = (input) => {
   }
 
   const source = sourceDescriptor(input);
-  const fullName = input.name.trim() || 'Assinante da Carta do Fernando';
+  const fullName = input.name.trim() || (input.formType === 'community'
+    ? 'Membro da Comunidade'
+    : 'Assinante da Carta do Fernando');
   const email = input.email.trim().toLowerCase();
   const company = input.company?.trim();
   const roleTitle = input.role?.trim();

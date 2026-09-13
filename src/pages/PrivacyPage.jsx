@@ -34,8 +34,18 @@ const PrivacyPage = () => (
         </p>
       </section>
 
+      <section id="comunidade" className="scroll-mt-28 pt-12">
+        <h2 className="text-3xl font-extrabold">Comunidade</h2>
+        <p className="mt-6 text-base leading-7 text-[#2a2b2d] sm:text-lg sm:leading-8">
+          Quando você escolhe entrar na Comunidade, usamos seu nome, se informado, e seu e-mail
+          para enviar conteúdos, artigos e oportunidades de carreira. O cadastro é gratuito e
+          depende do seu consentimento. Para solicitar o cancelamento ou tratar qualquer questão
+          sobre seus dados, escreva para o contato indicado nesta página.
+        </p>
+      </section>
+
       <p className="mt-12 border-t border-[#080809]/10 pt-6 text-sm leading-6 text-[#4e555e]">
-        Atualizado em 18 de agosto de 2026. Esta política deve ser revisada se a finalidade, os
+        Atualizado em 12 de setembro de 2026. Esta política deve ser revisada se a finalidade, os
         fornecedores ou os dados coletados neste site mudarem.
       </p>
     </article>
