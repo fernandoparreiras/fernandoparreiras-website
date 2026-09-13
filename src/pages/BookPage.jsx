@@ -79,7 +79,10 @@ const BookPage = () => {
           <div className="border-l border-white/20 pl-6 text-lg leading-relaxed text-white/70 sm:pl-9">
             <p>Mais do que trazer respostas prontas, quis compartilhar reflexões e práticas que me ajudam a viver de forma mais consciente, real e humana.</p>
             <p className="mt-5">Que este livro seja um companheiro na sua própria jornada.</p>
-            <p className="mt-9 text-3xl italic text-white" style={{ fontFamily: '"Snell Roundhand", "Segoe Script", "Brush Script MT", cursive' }}>Fernando Parreiras</p>
+            <div className="mt-9 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#d8ff57]" aria-hidden="true" />
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/85">Fernando Parreiras</p>
+            </div>
           </div>
         </div>
       </section>
