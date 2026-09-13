@@ -29,7 +29,7 @@ const footer = () => `
     ${footerLink('Jornada Cast', 'https://jornadacast.com.br/', '#C8CACB')}<span style="color:#55585B">&nbsp;·&nbsp;</span>
     ${footerLink('POR.life', 'https://por.life/', '#C8CACB')}
   </p>
-  <p style="margin:14px 0 0;font-size:10px;color:#6F7275">Mensagem transacional enviada após uma solicitação no site. ${footerLink('Privacidade', 'https://fernandoparreiras.com.br/privacidade', '#85888C')}</p>
+  <p style="margin:14px 0 0;font-size:10px;color:#6F7275">Mensagem enviada após uma solicitação ou consentimento no site. ${footerLink('Privacidade', 'https://fernandoparreiras.com.br/privacidade', '#85888C')}</p>
 </td></tr>`;
 
 const baseEmail = ({ preheader, title, body }) => `<!doctype html>
@@ -190,6 +190,20 @@ export const buildRespondentEmail = ({ formType, name, interest }) => {
       body: `<p style="margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#D8FF57">Mensagem recebida · ${escapeHtml(copy.label)}</p><h1 style="margin:0 0 18px;font-size:27px;line-height:1.25;color:#FFFFFF">${escapeHtml(copy.headline)}</h1><p style="margin:0 0 13px;color:#FFFFFF;font-size:15px;font-weight:700;line-height:1.7">${escapeHtml(greeting)}</p><p style="margin:0 0 18px;color:#C9CBCE;font-size:14px;line-height:1.75">${escapeHtml(copy.opening)}</p><div style="margin:0 0 27px;padding:16px 18px;border-left:3px solid #D8FF57;background:#181A18;color:#E7E8E5;font-size:13px;line-height:1.75">${escapeHtml(commonNextStep)}</div>${button(copy.ctaLabel, copy.ctaUrl)}`,
     }),
     text: `${greeting}\n\n${copy.headline}\n\n${copy.opening}\n\n${commonNextStep}\n\n${copy.ctaLabel}: ${copy.ctaUrl}\n\n${plainFooter}\nPrivacidade: https://fernandoparreiras.com.br/privacidade`,
+  };
+};
+
+export const buildBookPurchaseEmail = ({ name }) => {
+  const rawFirstName = firstNameFrom(name);
+  const greeting = rawFirstName ? `Olá, ${rawFirstName}.` : 'Olá.';
+  return {
+    subject: 'O Livro SER pode caminhar com você',
+    html: baseEmail({
+      preheader: 'Um convite simples, enviado porque você escolheu recebê-lo.',
+      title: 'Livro SER',
+      body: `<p style="margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#D8FF57">Um convite para você</p><h1 style="margin:0 0 18px;font-size:27px;line-height:1.25;color:#FFFFFF">O Livro SER pode caminhar com você.</h1><p style="margin:0 0 13px;color:#FFFFFF;font-size:15px;font-weight:700;line-height:1.7">${escapeHtml(greeting)}</p><p style="margin:0 0 22px;color:#C9CBCE;font-size:14px;line-height:1.75">Você escolheu receber este convite em separado. SER reúne reflexões e práticas para quem deseja olhar para dentro, alinhar propósito e viver uma jornada mais presente.</p>${button('Conhecer o livro na Amazon', 'https://a.co/d/26dOrHC')}<p style="margin:24px 0 0;color:#85888C;font-size:11px;line-height:1.6">Você recebeu este e-mail porque optou por recebê-lo ao se inscrever nas reflexões do Livro SER. Se preferir não receber novos convites, responda a este e-mail.</p>`,
+    }),
+    text: `${greeting}\n\nO Livro SER pode caminhar com você.\n\nVocê escolheu receber este convite em separado. SER reúne reflexões e práticas para quem deseja olhar para dentro, alinhar propósito e viver uma jornada mais presente.\n\nConhecer o livro na Amazon: https://a.co/d/26dOrHC\n\nVocê recebeu este e-mail porque optou por recebê-lo ao se inscrever nas reflexões do Livro SER. Se preferir não receber novos convites, responda a este e-mail.`,
   };
 };
 

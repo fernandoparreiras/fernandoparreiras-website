@@ -8,7 +8,7 @@ const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
 
 const readEnv = (name) => globalThis.Netlify?.env?.get(name) ?? process.env[name];
 
-const sourceDescriptor = ({ formType, sourcePath, interest }) => {
+const sourceDescriptor = ({ formType, sourcePath, interest, purchaseConsent = false }) => {
   if (formType === 'contact' && (sourcePath === '/' || sourcePath === '/contato')) {
     return {
       route: sourcePath,
@@ -62,9 +62,9 @@ const sourceDescriptor = ({ formType, sourcePath, interest }) => {
       route: sourcePath,
       routeType: 'content',
       formType: 'fernando-book-ser',
-      formVariant: 'editorial-landing',
-      formVersion: 'fernando-book-ser.v1',
-      formName: 'Livro SER — Reflexões',
+      formVariant: purchaseConsent ? 'editorial-landing-plus-offer' : 'editorial-landing',
+      formVersion: 'fernando-book-ser.v2',
+      formName: purchaseConsent ? 'Livro SER — Reflexões + Convite' : 'Livro SER — Reflexões',
       offerKey: 'fernando:book-ser',
       offerLabel: 'Livro SER',
       consentScope: 'book_ser_reflections',

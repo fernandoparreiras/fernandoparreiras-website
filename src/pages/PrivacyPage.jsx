@@ -44,8 +44,24 @@ const PrivacyPage = () => (
         </p>
       </section>
 
+      <section id="livro-ser" className="scroll-mt-28 pt-12">
+        <h2 className="text-3xl font-extrabold">Livro SER</h2>
+        <p className="mt-6 text-base leading-7 text-[#2a2b2d] sm:text-lg sm:leading-8">
+          Ao se inscrever para receber reflexões do Livro SER, usamos seu nome, se informado, e
+          seu e-mail para confirmar o cadastro e enviar os conteúdos escolhidos. Um convite
+          comercial para conhecer ou adquirir o livro só é enviado quando você marca essa opção
+          separadamente. A compra é realizada na Amazon e segue as regras de privacidade dela.
+        </p>
+        <p className="mt-4 text-base leading-7 text-[#2a2b2d] sm:text-lg sm:leading-8">
+          Para viabilizar esse atendimento, os dados são enviados pelo serviço de e-mail Resend e
+          registrados no CRM Base44 quando a integração está habilitada. Você pode solicitar o
+          cancelamento ou tratar qualquer questão sobre seus dados pelo contato indicado nesta
+          página.
+        </p>
+      </section>
+
       <p className="mt-12 border-t border-[#080809]/10 pt-6 text-sm leading-6 text-[#4e555e]">
-        Atualizado em 12 de setembro de 2026. Esta política deve ser revisada se a finalidade, os
+        Atualizado em 13 de setembro de 2026. Esta política deve ser revisada se a finalidade, os
         fornecedores ou os dados coletados neste site mudarem.
       </p>
     </article>

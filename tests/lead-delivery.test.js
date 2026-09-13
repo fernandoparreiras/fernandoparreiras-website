@@ -4,7 +4,7 @@ import test from 'node:test';
 
 import contactHandler, { parseLeadRequest } from '../netlify/functions/contact.mjs';
 import { buildFernandoCrmPayload } from '../netlify/functions/_shared/base44-lead.mjs';
-import { buildInternalEmail, buildRespondentEmail } from '../netlify/functions/_shared/lead-emails.mjs';
+import { buildBookPurchaseEmail, buildInternalEmail, buildRespondentEmail } from '../netlify/functions/_shared/lead-emails.mjs';
 
 const submissionId = '123e4567-e89b-42d3-a456-426614174000';
 const submittedAt = '2026-09-09T12:00:00.000Z';
@@ -52,6 +52,7 @@ test('maps commercial, newsletter, community and book origins to the Base44 cont
     interest: 'livro-ser',
     message: 'Inscrição para receber reflexões relacionadas ao Livro SER',
     sourcePath: '/livro-ser',
+    purchaseConsent: true,
   });
 
   assert.equal(contact.public_reference, 'FP-123E4567');
@@ -71,8 +72,10 @@ test('maps commercial, newsletter, community and book origins to the Base44 cont
   assert.equal(book.source.form_type, 'fernando-book-ser');
   assert.equal(book.source.route, '/livro-ser');
   assert.equal(book.source.offer_key, 'fernando:book-ser');
+  assert.equal(book.source.form_variant, 'editorial-landing-plus-offer');
   assert.equal(book.contact.full_name, 'Leitor(a) interessado(a) no Livro SER');
   assert.equal(book.consent.scope, 'book_ser_reflections');
+  assert.match(book.inquiry.message, /Livro SER/);
 });
 
 test('validates explicit consent and the route/form matrix', () => {
@@ -120,9 +123,11 @@ test('validates explicit consent and the route/form matrix', () => {
     email: 'ana@example.com',
     sourcePath: '/livro-ser',
     consent: true,
+    purchaseConsent: true,
   });
   assert.equal(book.interest, 'livro-ser');
-  assert.equal(book.message, 'Inscrição para receber reflexões relacionadas ao Livro SER');
+  assert.equal(book.purchaseConsent, true);
+  assert.match(book.message, /Consentimento para convite comercial separado: sim/);
 });
 
 test('sends internal email, respondent confirmation and signed Base44 lead', async (t) => {
@@ -196,6 +201,58 @@ test('sends internal email, respondent confirmation and signed Base44 lead', asy
   assert.match(internalEmailBody.text, /Momento: Próximos 30–60 dias/);
 });
 
+test('sends the book purchase offer only when the reader opts in', async (t) => {
+  const previousFetch = globalThis.fetch;
+  const previousEnv = { ...process.env };
+  const calls = [];
+  process.env.RESEND_API_KEY = 'resend-test-key';
+  process.env.FERNANDO_CONTACT_EMAIL_FROM = 'Fernando <contato@fernandoparreiras.com.br>';
+  process.env.FERNANDO_CONTACT_EMAIL_TO = 'fernando@fernandoparreiras.com.br';
+  process.env.FERNANDO_CONTACT_REPLY_TO = 'fernando@fernandoparreiras.com.br';
+  process.env.FERNANDO_BASE44_CRM_ENABLED = 'true';
+  process.env.FERNANDO_BASE44_CRM_SIGNING_SECRET = 'fernando-test-secret-with-at-least-32-bytes';
+
+  t.after(() => {
+    globalThis.fetch = previousFetch;
+    process.env = previousEnv;
+  });
+
+  globalThis.fetch = async (url, init) => {
+    calls.push([String(url), init]);
+    if (String(url).includes('/functions/ingestLead')) {
+      const payload = JSON.parse(String(init.body));
+      assert.match(payload.inquiry.message, /Consentimento para convite comercial separado: sim/);
+      return Response.json({
+        ok: true,
+        schema_version: 'lead-ingest-result.v1',
+        submission_id: payload.submission_id,
+        lead_id: 'lead_123',
+        submission_record_id: 'submission_123',
+        outcome: 'created',
+      }, { status: 201 });
+    }
+    return Response.json({ id: 'email_123' });
+  };
+
+  const response = await contactHandler(new Request('https://fernandoparreiras.com.br/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      formType: 'book',
+      name: 'Ana Example',
+      email: 'ana@example.com',
+      sourcePath: '/livro-ser',
+      consent: true,
+      purchaseConsent: true,
+    }),
+  }));
+
+  assert.equal(response.status, 200);
+  const outboundEmails = calls.filter(([url]) => url.includes('api.resend.com')).map(([, init]) => JSON.parse(init.body));
+  assert.equal(outboundEmails.length, 3);
+  assert.ok(outboundEmails.some((email) => email.subject === 'O Livro SER pode caminhar com você'));
+});
+
 test('provides branded, distinct respondent copies with useful links', () => {
   const contact = buildRespondentEmail({ formType: 'contact', name: '<Ana>', interest: 'palestra' });
   const newsletter = buildRespondentEmail({ formType: 'newsletter', name: '' });
@@ -230,6 +287,11 @@ test('provides branded, distinct respondent copies with useful links', () => {
   assert.match(book.html, /A conversa sobre o SER continua/);
   assert.match(book.html, /Quem é você quando títulos, cargos e negócios ficam em silêncio/);
   assert.match(book.html, /https:\/\/a\.co\/d\/26dOrHC/);
+
+  const purchaseOffer = buildBookPurchaseEmail({ name: 'Ana Example' });
+  assert.equal(purchaseOffer.subject, 'O Livro SER pode caminhar com você');
+  assert.match(purchaseOffer.html, /Você escolheu receber este convite em separado/);
+  assert.match(purchaseOffer.html, /https:\/\/a\.co\/d\/26dOrHC/);
 });
 
 test('tailors contact subject, promise and call to action to every form intent', () => {

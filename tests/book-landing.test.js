@@ -32,7 +32,7 @@ test('book landing offers the reflection only after qualified reading, never on 
 
 test('book reflection form sends a distinct consented lead origin', async () => {
   const form = await readFile(new URL('../src/components/BookLeadForm.jsx', import.meta.url), 'utf8');
-  for (const text of ["formType: 'book'", "sourcePath: '/livro-ser'", 'name="consent"', 'role="status"']) {
+  for (const text of ["formType: 'book'", "sourcePath: '/livro-ser'", 'name="consent"', 'name="purchaseConsent"', 'role="status"']) {
     assert.match(form, new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
 });

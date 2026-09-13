@@ -25,6 +25,7 @@ const BookLeadForm = ({ onSuccess, source = 'book_hero' }) => {
           email: values.email,
           sourcePath: '/livro-ser',
           consent: values.consent === 'on',
+          purchaseConsent: values.purchaseConsent === 'on',
           website: values.website,
           attribution,
         }),
@@ -72,6 +73,10 @@ const BookLeadForm = ({ onSuccess, source = 'book_hero' }) => {
       <label className="flex items-start gap-3 pt-1 text-sm leading-relaxed text-white/60">
         <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 shrink-0 accent-[#d8ff57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff57]" />
         <span>Quero receber reflexões e conteúdos relacionados ao Livro SER, conforme a <a href="/privacidade" className="underline decoration-white/30 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff57]">política de privacidade</a>.</span>
+      </label>
+      <label className="flex items-start gap-3 text-sm leading-relaxed text-white/60">
+        <input type="checkbox" name="purchaseConsent" className="mt-1 h-4 w-4 shrink-0 accent-[#d8ff57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff57]" />
+        <span>Também quero receber, em um e-mail separado, um convite para conhecer ou adquirir o Livro SER. <span className="text-white/45">(opcional)</span></span>
       </label>
       {status === 'error' && <p role="alert" className="border border-red-400/30 bg-red-400/5 p-4 text-sm text-red-100">Não foi possível confirmar sua inscrição agora. Tente novamente em alguns instantes.</p>}
       <div>

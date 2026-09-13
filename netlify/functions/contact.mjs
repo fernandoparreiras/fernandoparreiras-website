@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { safeCrmFailureReason, syncFernandoLeadToBase44 } from './_shared/base44-lead.mjs';
-import { buildInternalEmail, buildRespondentEmail } from './_shared/lead-emails.mjs';
+import { buildBookPurchaseEmail, buildInternalEmail, buildRespondentEmail } from './_shared/lead-emails.mjs';
 
 const MAX_BODY_BYTES = 64 * 1024;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -115,6 +115,7 @@ export const parseLeadRequest = (value) => {
 
   if (formType === 'book') {
     if (sourcePath !== BOOK_ROUTE) throw new Error('invalid_payload');
+    const purchaseConsent = value.purchaseConsent === true;
     return {
       formType,
       name: clean(value.name, 120),
@@ -124,8 +125,9 @@ export const parseLeadRequest = (value) => {
       role: '',
       interest: 'livro-ser',
       urgency: '',
-      message: 'Inscrição para receber reflexões relacionadas ao Livro SER',
+      message: `Inscrição para receber reflexões relacionadas ao Livro SER\nConsentimento para convite comercial separado: ${purchaseConsent ? 'sim' : 'não'}`,
       sourcePath,
+      purchaseConsent,
       attribution: normalizeAttribution(value.attribution),
     };
   }
@@ -199,6 +201,7 @@ export default async (request) => {
   const reference = `FP-${submissionId.replaceAll('-', '').slice(0, 8).toUpperCase()}`;
   const internalEmail = buildInternalEmail({ reference, ...lead });
   const respondentEmail = buildRespondentEmail(lead);
+  const purchaseEmail = lead.formType === 'book' && lead.purchaseConsent ? buildBookPurchaseEmail(lead) : null;
   const internalSend = sendViaResend({
     apiKey,
     from,
@@ -215,15 +218,29 @@ export default async (request) => {
     email: respondentEmail,
     idempotencyKey: `fernando-${submissionId}-respondent`,
   });
+  const purchaseSend = purchaseEmail
+    ? respondentSend.then(() => sendViaResend({
+      apiKey,
+      from,
+      to: [lead.email],
+      replyTo: replyAddress,
+      email: purchaseEmail,
+      idempotencyKey: `fernando-${submissionId}-book-offer`,
+    }))
+    : Promise.resolve({ status: 'not_requested' });
   const crmSend = syncFernandoLeadToBase44({ submissionId, submittedAt, ...lead });
-  const [internalResult, respondentResult, crmResult] = await Promise.allSettled([
+  const [internalResult, respondentResult, purchaseResult, crmResult] = await Promise.allSettled([
     internalSend,
     respondentSend,
+    purchaseSend,
     crmSend,
   ]);
 
   if (crmResult.status === 'rejected') {
     console.error('fernando_lead_crm_failed', { submissionId, reason: safeCrmFailureReason(crmResult.reason) });
+  }
+  if (purchaseResult.status === 'rejected') {
+    console.error('fernando_book_offer_failed', { submissionId, reason: 'email_delivery_failed' });
   }
   if (
     internalResult.status === 'rejected' ||
