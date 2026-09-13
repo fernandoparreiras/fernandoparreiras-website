@@ -19,6 +19,17 @@ test('book landing has both the Amazon purchase path and consented reflection ca
   assert.match(app, /<Route path="\/livro-ser" element={<BookPage \/>} \/>/);
 });
 
+test('book landing offers the reflection only after qualified reading, never on arrival', async () => {
+  const bookPage = await readFile(bookPagePath, 'utf8');
+  for (const text of [
+    'REFLECTION_OFFER_SESSION_KEY',
+    'readingDepth < 0.5',
+    '}, 18000);',
+    "'book_reading_depth'",
+    "trackEvent('book_reflection_offer_shown'",
+  ]) assert.match(bookPage, new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+});
+
 test('book reflection form sends a distinct consented lead origin', async () => {
   const form = await readFile(new URL('../src/components/BookLeadForm.jsx', import.meta.url), 'utf8');
   for (const text of ["formType: 'book'", "sourcePath: '/livro-ser'", 'name="consent"', 'role="status"']) {

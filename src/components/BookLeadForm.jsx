@@ -4,7 +4,7 @@ import { getAttribution, trackEvent } from '@/lib/analytics';
 
 const fieldClassName = 'min-h-12 w-full border border-white/15 bg-black px-4 text-base text-white outline-none transition placeholder:text-white/40 focus:border-[#d8ff57] focus:ring-1 focus:ring-[#d8ff57]';
 
-const BookLeadForm = ({ onSuccess }) => {
+const BookLeadForm = ({ onSuccess, source = 'book_hero' }) => {
   const [status, setStatus] = useState('idle');
   const [firstName, setFirstName] = useState('');
   const attribution = useMemo(() => getAttribution(), []);
@@ -36,7 +36,7 @@ const BookLeadForm = ({ onSuccess }) => {
       setStatus('success');
       onSuccess?.();
       trackEvent('book_reflection_submit', {
-        source: 'book_landing',
+        source,
         has_name: Boolean(values.name.trim()),
         utm_source: attribution.utm_source || 'direct',
       });

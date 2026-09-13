@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import BookReflectionModal from '@/components/BookReflectionModal';
 import PageSeo from '@/components/PageSeo';
@@ -6,6 +6,7 @@ import { ROUTE_METADATA } from '@/data/siteMetadata';
 import { trackEvent } from '@/lib/analytics';
 
 const AMAZON_URL = 'https://a.co/d/26dOrHC';
+const REFLECTION_OFFER_SESSION_KEY = 'fernando_book_reflection_offer_seen';
 
 const AmazonLink = ({ source, className, children }) => (
   <a
@@ -21,8 +22,53 @@ const AmazonLink = ({ source, className, children }) => (
 
 const BookPage = () => {
   const [isReflectionOpen, setIsReflectionOpen] = useState(false);
+  const [reflectionSource, setReflectionSource] = useState('book_hero');
+  const offerSeenRef = useRef(false);
+
+  const openReflection = (source) => {
+    offerSeenRef.current = true;
+    window.sessionStorage.setItem(REFLECTION_OFFER_SESSION_KEY, '1');
+    setReflectionSource(source);
+    setIsReflectionOpen(true);
+    trackEvent('book_reflection_modal_open', { source });
+  };
+
+  const closeReflection = () => {
+    trackEvent('book_reflection_modal_dismiss', { source: reflectionSource });
+    setIsReflectionOpen(false);
+  };
+
   useEffect(() => {
     trackEvent('book_landing_view', { source: 'direct' });
+  }, []);
+
+  useEffect(() => {
+    if (window.sessionStorage.getItem(REFLECTION_OFFER_SESSION_KEY)) return undefined;
+
+    let hasReachedReadingTime = false;
+    const maybeOpenReadingOffer = () => {
+      if (!hasReachedReadingTime || offerSeenRef.current) return;
+      const availableScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const readingDepth = availableScroll > 0 ? window.scrollY / availableScroll : 0;
+      if (readingDepth < 0.5) return;
+
+      offerSeenRef.current = true;
+      window.sessionStorage.setItem(REFLECTION_OFFER_SESSION_KEY, '1');
+      setReflectionSource('book_reading_depth');
+      setIsReflectionOpen(true);
+      trackEvent('book_reflection_offer_shown', { trigger: 'reading_depth', depth_percent: Math.round(readingDepth * 100) });
+      trackEvent('book_reflection_modal_open', { source: 'book_reading_depth' });
+    };
+    const readingTimer = window.setTimeout(() => {
+      hasReachedReadingTime = true;
+      maybeOpenReadingOffer();
+    }, 18000);
+
+    window.addEventListener('scroll', maybeOpenReadingOffer, { passive: true });
+    return () => {
+      window.clearTimeout(readingTimer);
+      window.removeEventListener('scroll', maybeOpenReadingOffer);
+    };
   }, []);
 
   return (
@@ -43,7 +89,7 @@ const BookPage = () => {
             </div>
             <div className="mt-10 flex flex-col gap-4 sm:items-start">
               <AmazonLink source="book_hero" className="inline-flex min-h-14 items-center justify-center gap-3 bg-[#d8ff57] px-7 font-black text-black transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff57]">Conhecer o livro na Amazon <ExternalLink className="h-4 w-4" aria-hidden="true" /></AmazonLink>
-              <button type="button" onClick={() => { setIsReflectionOpen(true); trackEvent('book_reflection_cta_click', { source: 'book_hero' }); }} className="inline-flex min-h-12 items-center gap-3 border-b border-white/35 px-1 text-sm font-bold uppercase tracking-[0.18em] text-white/80 transition-colors hover:border-[#d8ff57] hover:text-[#d8ff57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff57]">Receber uma reflexão do SER <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+              <button type="button" onClick={() => { openReflection('book_hero'); trackEvent('book_reflection_cta_click', { source: 'book_hero' }); }} className="inline-flex min-h-12 items-center gap-3 border-b border-white/35 px-1 text-sm font-bold uppercase tracking-[0.18em] text-white/80 transition-colors hover:border-[#d8ff57] hover:text-[#d8ff57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff57]">Receber uma reflexão do SER <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
             </div>
           </div>
         </div>
@@ -87,7 +133,7 @@ const BookPage = () => {
         </div>
       </section>
 
-      <BookReflectionModal isOpen={isReflectionOpen} onClose={() => setIsReflectionOpen(false)} />
+      <BookReflectionModal isOpen={isReflectionOpen} onClose={closeReflection} source={reflectionSource} />
     </main>
   );
 };

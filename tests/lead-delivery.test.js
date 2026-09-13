@@ -228,7 +228,8 @@ test('provides branded, distinct respondent copies with useful links', () => {
   assert.match(community.html, /Você faz parte da Comunidade/);
   assert.equal(book.subject, 'Uma reflexão do SER para continuar a conversa');
   assert.match(book.html, /A conversa sobre o SER continua/);
-  assert.match(book.html, /fernandoparreiras\.com\.br\/livro-ser/);
+  assert.match(book.html, /Quem é você quando títulos, cargos e negócios ficam em silêncio/);
+  assert.match(book.html, /https:\/\/a\.co\/d\/26dOrHC/);
 });
 
 test('tailors contact subject, promise and call to action to every form intent', () => {
