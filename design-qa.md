@@ -145,3 +145,47 @@ No actionable P0, P1 or P2 findings remain.
 - [x] Automated tests, lint and production build passed.
 
 final result: passed
+
+---
+
+# Design QA — Rodapé da Comunidade
+
+## Comparison target
+
+- Source visual truth: `/Users/parreiras/.codex/generated_images/01a090fa-7aef-7862-96a1-b09d01116d8c/exec-1411badf-674c-49c7-9f35-e5b4db9d122a.png`
+- Source dimensions: 1911 × 823 px
+- Implementation: `http://127.0.0.1:3003/` in the Codex in-app browser
+- Implementation capture: browser-rendered desktop view, 1280 × 720 CSS px, standard density; footer inspected after closing the community modal and using End/PageUp to reach the same route state.
+- State: homepage, desktop, dark theme, static footer.
+
+## Full-view comparison
+
+The implementation preserves the selected quiet-manifesto structure: centered POR.life statement, restrained Jó 8:7 marker, three evenly weighted link groups, and a subdued navigation/copyright line. It intentionally retains the current site header and the Epitáfio link, which are outside the selected footer visual but existing site navigation.
+
+Focused-region comparison was not required: the footer contains typography, links, hairline dividers and Lucide interaction icons only; no image, logo, illustration or decorative asset from the reference is reproduced as an approximation.
+
+## Required fidelity surfaces
+
+- Fonts and typography: uses the site's Raleway-based sans serif, with a light display statement, small uppercase group labels and stronger link weight. The POR.life emphasis uses the established lime token.
+- Spacing and layout rhythm: generous vertical signature area, a three-column desktop grid, and a single low-emphasis utility row recreate the reference's breathing room. Mobile collapses to one column through the existing responsive grid.
+- Colors and visual tokens: black base, white/white-opacity hierarchy, #d8ff57 emphasis and white/10 dividers match the selected direction and existing site tokens.
+- Image quality and asset fidelity: no raster, logo, illustration or non-standard visual asset is introduced. Arrow affordances use the existing Lucide library rather than custom graphics.
+- Copy and content: includes the user-supplied social, Spotify, TED Talks, Livros, Jornada Cast, SER Talks and POR.life destinations; the closing line reads “Todas as iniciativas fazem parte da POR.life.” and “Jó 8:7”.
+
+## Findings
+
+No actionable P0, P1 or P2 differences found in the browser-rendered desktop review.
+
+## Interaction checks
+
+- All three link groups expose accessible link names in the browser accessibility tree.
+- External destinations open in a new tab with `noopener noreferrer`.
+- The existing internal navigation, privacy link and Epitáfio link remain reachable.
+
+## Follow-up polish
+
+- P3: Review the final mobile viewport after a future production preview if link density or footer height is adjusted elsewhere on the homepage.
+
+## Final result
+
+passed
