@@ -148,6 +148,47 @@ final result: passed
 
 ---
 
+# Design QA — Rodapé, refinamento editorial
+
+## Evidence
+
+- Source visual truth: `/var/folders/pb/dxb4gdl15ps8r4t_lzzv25d00000gn/T/codex-clipboard-6903bf53-9544-496b-879b-ce4b57e59f4d.png` (2048 × 1047 px).
+- Implementation: `http://127.0.0.1:4173/livro-ser`, browser-rendered in the Codex in-app browser.
+- Implementation capture: footer at rest, 1024 px-wide viewport, standard density; captured after rebuilding the production bundle on 2026-09-12.
+- Normalization: review limited to the footer content region, excluding page header, mobile CTA, and browser chrome that are outside the visual target.
+
+## Comparison history
+
+- [P1] First implementation drifted from the approved composition: the POR.life statement was oversized, column separators and visible arrows were missing at the review viewport, utility navigation was not centered, and social destinations had no icons.
+  - Fix: reduced the statement hierarchy; restored verse rule, persistent lime arrows, centered navigation with dividers, and the three-column hairline grid. Added minimal Lucide icons for each social, media and ecosystem link.
+  - Post-fix evidence: the final browser capture shows all three groups separated by hairlines and every destination paired with its own icon and arrow.
+
+## Required fidelity surfaces
+
+- Fonts and typography: Raleway uses a restrained 2xl/4xl signature statement, compact uppercase group labels and readable body-size links. POR.life remains lime without overpowering the footer.
+- Spacing and layout rhythm: the statement, verse, three groups, centered navigation and copyright are separated by deliberate hairlines and consistent vertical intervals. The grid keeps dividers from the tablet breakpoint upward and stacks cleanly below it.
+- Colors and visual tokens: near-black ground, muted white labels, fine white-opacity rules and `#d8ff57` directional marks remain consistent with the source.
+- Image quality and asset fidelity: no image assets are required by the source. Social and destination affordances use the existing Lucide icon library, never hand-drawn SVG or text approximations.
+- Copy and content: all requested destinations remain present; headings and the POR.life/Jó 8:7 signature match the approved content.
+
+## Interaction and browser verification
+
+- External links retain protected new-tab behavior and accessible text labels.
+- Social, media and ecosystem links each render a visible minimal icon and a lime directional arrow.
+- Browser console inspection after the rebuild reported no warnings or errors.
+
+## Findings
+
+No actionable P0, P1 or P2 differences remain.
+
+## Follow-up polish
+
+- [P3] If official platform marks are supplied later, the generic minimal media metaphors can be swapped for licensed brand artwork without changing the layout.
+
+final result: passed
+
+---
+
 # Design QA — Rodapé da Comunidade
 
 ## Comparison target
