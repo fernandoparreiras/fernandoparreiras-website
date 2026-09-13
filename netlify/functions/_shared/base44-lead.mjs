@@ -57,6 +57,21 @@ const sourceDescriptor = ({ formType, sourcePath, interest }) => {
     };
   }
 
+  if (formType === 'book' && sourcePath === '/livro-ser') {
+    return {
+      route: sourcePath,
+      routeType: 'content',
+      formType: 'fernando-book-ser',
+      formVariant: 'editorial-landing',
+      formVersion: 'fernando-book-ser.v1',
+      formName: 'Livro SER — Reflexões',
+      offerKey: 'fernando:book-ser',
+      offerLabel: 'Livro SER',
+      consentScope: 'book_ser_reflections',
+      consentVersion: 'fernando-book-ser-2026-09-12',
+    };
+  }
+
   throw new Error('invalid_base44_crm_form_route');
 };
 
@@ -86,7 +101,9 @@ export const buildFernandoCrmPayload = (input) => {
   const source = sourceDescriptor(input);
   const fullName = input.name.trim() || (input.formType === 'community'
     ? 'Membro da Comunidade'
-    : 'Assinante da Carta do Fernando');
+    : input.formType === 'book'
+      ? 'Leitor(a) interessado(a) no Livro SER'
+      : 'Assinante da Carta do Fernando');
   const email = input.email.trim().toLowerCase();
   const company = input.company?.trim();
   const roleTitle = input.role?.trim();

@@ -189,3 +189,61 @@ No actionable P0, P1 or P2 differences found in the browser-rendered desktop rev
 ## Final result
 
 passed
+
+---
+
+# Design QA — Livro SER
+
+## Evidence
+
+- Source visual truth: `/Users/parreiras/projects/Codex Image Sep 12, 2026, 11_14_21 PM.png`.
+- Source pixels: 1200 × 1320 at density 1.
+- Additional source for the requested letter section: `/var/folders/pb/dxb4gdl15ps8r4t_lzzv25d00000gn/T/codex-clipboard-fcd45c53-6645-4498-9456-20fa036dcc4d.png`.
+- Implementation: `http://127.0.0.1:4173/livro-ser` rendered in the Codex in-app browser at 1273 CSS px wide, standard density.
+- State: desktop landing at rest; reflection capture modal open as the primary secondary-CTA state.
+- Normalization: the reference and browser-rendered implementation were visually compared in the same desktop composition review. The supplied reference is taller than one browser viewport, so the hero and the letter were additionally compared as focused browser regions.
+
+## Full-view comparison
+
+The implementation keeps the approved visual hierarchy: restrained letterspaced top line, dark editorial desk photograph, real SER cover on the left, large serif question on the right, lime Amazon action, secondary reflection action, three themes and the closing journey quote. The only added page section is “Uma carta para você”; the reflection capture stays in a modal so it does not add visual density to the landing.
+
+## Focused-region comparison
+
+- Hero: the real cover replaces the image-generated cover mock, preserving the product's actual artwork and the approved left/right composition. The desk, plant, mug and notebook are a dedicated photographic asset with no rasterized text.
+- Letter: the implementation keeps the two-column letter rhythm and uses a system signature-family stack for Fernando Parreiras, as requested.
+- Capture: “Receber uma reflexão do SER” opens an accessible modal with name, e-mail, explicit consent, error and success states; it does not displace the approved page composition.
+
+## Required fidelity surfaces
+
+- Fonts and typography: Raleway remains the navigation and UI face; the existing serif display face provides the editorial headline and letter hierarchy. The signature uses `Snell Roundhand` with legible cursive fallbacks.
+- Spacing and layout rhythm: a two-column hero, deliberate empty desk space, sharp hairlines, three evenly weighted themes and a single separated letter section match the selected rhythm. Mobile collapses the hero and letter grids without horizontal scrolling.
+- Colors and visual tokens: near-black, muted white, hairline borders and the established `#d8ff57` signal color match the reference and the site.
+- Image quality and asset fidelity: the book uses the approved repository cover; the generated desk background has no text or identity-bearing asset and preserves the reference's low-key photographic direction.
+- Copy and content: the hero, three themes, quote and letter follow the user-approved copy; no price, testimonial, rating or unsupported purchase claim is introduced.
+
+## Interaction and browser verification
+
+- “Conhecer o livro na Amazon” retains the direct Amazon destination in a new, protected tab.
+- “Receber uma reflexão do SER” opened the modal successfully in the browser.
+- The modal exposes a close control, keyboard Escape close, focus containment, required e-mail and consent controls, and a success state.
+- Browser review after the final source change had no new console warnings or errors. Earlier `fetchPriority` warning was removed before this pass.
+
+## Findings
+
+No actionable P0, P1 or P2 findings remain.
+
+## Follow-up polish
+
+- [P3] The signature uses platform-dependent cursive fallbacks. A licensed, approved Fernando signature asset could replace it later if one is supplied.
+
+## Implementation checklist
+
+- [x] Faithful dark photographic hero assembled with the actual SER cover.
+- [x] Existing header becomes minimal only on the book route.
+- [x] Three-theme and journey-quote composition implemented.
+- [x] One additional letter section added with a signature treatment.
+- [x] Amazon click and book-reflection conversion paths work.
+- [x] Lead, CRM, e-mail and attribution contracts implemented for the book origin.
+- [x] Automated tests, lint and production build passed.
+
+final result: passed

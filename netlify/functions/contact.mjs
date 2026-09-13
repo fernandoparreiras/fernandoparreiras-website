@@ -15,6 +15,7 @@ const URGENCY_LABELS = Object.freeze({
 });
 const URGENCIES = new Set(Object.keys(URGENCY_LABELS));
 const NEWSLETTER_INTERESTS = new Set(['lideranca-negocios', 'carreira-ia', 'jovens-futuro', 'mudanca-carreira']);
+const BOOK_ROUTE = '/livro-ser';
 
 const readEnv = (name) => globalThis.Netlify?.env?.get(name) ?? process.env[name];
 const clean = (value, maxLength) => typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
@@ -107,6 +108,23 @@ export const parseLeadRequest = (value) => {
       interest: 'comunidade',
       urgency: '',
       message: 'Inscrição na Comunidade Fernando Parreiras',
+      sourcePath,
+      attribution: normalizeAttribution(value.attribution),
+    };
+  }
+
+  if (formType === 'book') {
+    if (sourcePath !== BOOK_ROUTE) throw new Error('invalid_payload');
+    return {
+      formType,
+      name: clean(value.name, 120),
+      email,
+      phone: '',
+      company: '',
+      role: '',
+      interest: 'livro-ser',
+      urgency: '',
+      message: 'Inscrição para receber reflexões relacionadas ao Livro SER',
       sourcePath,
       attribution: normalizeAttribution(value.attribution),
     };

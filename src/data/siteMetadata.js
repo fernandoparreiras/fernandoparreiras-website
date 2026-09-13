@@ -88,6 +88,13 @@ export const ROUTE_METADATA = Object.freeze({
     type: 'website',
     schemaType: 'CollectionPage'
   }),
+  '/livro-ser/': Object.freeze({
+    path: '/livro-ser/',
+    title: 'SER — Reflexões e práticas de um SER comum | Fernando Parreiras',
+    description: 'Um convite de Fernando Parreiras para refletir sobre identidade, propósito e a jornada de viver além de títulos, cargos e negócios.',
+    type: 'website',
+    schemaType: 'WebPage'
+  }),
   '/sobre/': Object.freeze({
     path: '/sobre/',
     title: 'Sobre Fernando Parreiras',
@@ -142,6 +149,7 @@ export const PUBLIC_BASE_ROUTES = Object.freeze([
   ROUTE_METADATA['/negocios/'],
   ROUTE_METADATA['/cases/'],
   ROUTE_METADATA['/conteudos/'],
+  ROUTE_METADATA['/livro-ser/'],
   ROUTE_METADATA['/sobre/'],
   ROUTE_METADATA['/contato/'],
   ROUTE_METADATA['/docks/'],

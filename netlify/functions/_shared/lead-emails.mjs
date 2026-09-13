@@ -161,6 +161,20 @@ export const buildRespondentEmail = ({ formType, name, interest }) => {
     };
   }
 
+  if (formType === 'book') {
+    const rawFirstName = firstNameFrom(name);
+    const greeting = rawFirstName ? `Olá, ${rawFirstName}.` : 'Olá.';
+    return {
+      subject: 'Uma reflexão do SER para continuar a conversa',
+      html: baseEmail({
+        preheader: 'Sua inscrição para receber reflexões do Livro SER foi confirmada.',
+        title: 'Livro SER',
+        body: `<p style="margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#D8FF57">Inscrição confirmada</p><h1 style="margin:0 0 18px;font-size:27px;line-height:1.25;color:#FFFFFF">A conversa sobre o SER continua.</h1><p style="margin:0 0 13px;color:#FFFFFF;font-size:15px;font-weight:700;line-height:1.7">${escapeHtml(greeting)}</p><p style="margin:0 0 22px;color:#C9CBCE;font-size:14px;line-height:1.75">Você receberá reflexões e conteúdos relacionados ao Livro SER quando houver algo que realmente mereça uma pausa. Sem pressa. Sem ruído.</p>${button('Conhecer o Livro SER', 'https://fernandoparreiras.com.br/livro-ser/')}<p style="margin:24px 0 0;color:#85888C;font-size:11px;line-height:1.6">Se não foi você, responda a este e-mail. Você pode solicitar o cancelamento do recebimento a qualquer momento.</p>`,
+      }),
+      text: `${greeting}\n\nA conversa sobre o SER continua.\n\nVocê receberá reflexões e conteúdos relacionados ao Livro SER quando houver algo que realmente mereça uma pausa. Sem pressa. Sem ruído.\n\nLivro SER: https://fernandoparreiras.com.br/livro-ser/\nPrivacidade: https://fernandoparreiras.com.br/privacidade`,
+    };
+  }
+
   const rawFirstName = firstNameFrom(name);
   const safeFirstName = subjectText(rawFirstName, 40);
   const greeting = rawFirstName ? `Olá, ${rawFirstName}.` : 'Olá.';
@@ -185,20 +199,24 @@ export const buildInternalEmail = ({ reference, formType, email, name, interest,
     ? 'Nova inscrição — Carta do Fernando'
     : formType === 'community'
       ? 'Novo membro — Comunidade Fernando Parreiras'
+      : formType === 'book'
+        ? 'Nova inscrição — Livro SER'
       : `Novo contato — ${copy.label}`;
   const contactIdentity = subjectText(name || email, 80);
   const rows = [
     ['Referência', reference], ['Origem', sourcePath], ['Nome', name || 'Não informado'],
-    ['E-mail', email], ['Telefone', phone || 'Não informado'], ['Interesse', formType === 'newsletter' ? interest : formType === 'community' ? 'Comunidade Fernando Parreiras' : copy.label],
+    ['E-mail', email], ['Telefone', phone || 'Não informado'], ['Interesse', formType === 'newsletter' ? interest : formType === 'community' ? 'Comunidade Fernando Parreiras' : formType === 'book' ? 'Livro SER — Reflexões' : copy.label],
     ['Empresa', company || 'Não informado'], ['Cargo ou atuação', role || 'Não informado'], ['Contexto', message || 'Não informado'],
   ];
   const htmlRows = rows.map(([label, value]) => `<tr><td style="padding:10px 8px;color:#85888C;vertical-align:top;border-bottom:1px solid #252725">${escapeHtml(label)}</td><td style="padding:10px 8px;color:#FFFFFF;white-space:pre-wrap;border-bottom:1px solid #252725">${escapeHtml(value)}</td></tr>`).join('');
-  const responseButton = formType !== 'newsletter' ? `${button('Responder ao contato', `mailto:${email}`)}<div style="height:20px;line-height:20px">&nbsp;</div>` : '';
+  const responseButton = formType === 'contact' || formType === 'community' ? `${button('Responder ao contato', `mailto:${email}`)}<div style="height:20px;line-height:20px">&nbsp;</div>` : '';
   return {
     subject: formType === 'newsletter'
       ? `[${reference}] ${title}`
       : formType === 'community'
         ? `[${reference}] Comunidade — ${contactIdentity}`
+        : formType === 'book'
+          ? `[${reference}] Livro SER — ${contactIdentity}`
         : `[${reference}] ${copy.label} — ${contactIdentity}`,
     html: baseEmail({
       preheader: `${title}: ${contactIdentity}`,

@@ -22,6 +22,7 @@ const Header = () => {
   const menuButtonRef = useRef(null);
   const mobileNavigationRef = useRef(null);
   const navItems = baseItems;
+  const isBookLanding = location.pathname === '/livro-ser';
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 32);
@@ -86,15 +87,19 @@ const Header = () => {
       <motion.header
         initial={reduceMotion ? false : { y: -100 }}
         animate={reduceMotion ? undefined : { y: 0 }}
-        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${isScrolled || isMobileMenuOpen ? 'border-white/10 bg-black/95 backdrop-blur-md' : 'border-transparent bg-gradient-to-b from-black/70 to-transparent'}`}
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${isBookLanding ? 'border-white/30 bg-black/85 backdrop-blur-md' : isScrolled || isMobileMenuOpen ? 'border-white/10 bg-black/95 backdrop-blur-md' : 'border-transparent bg-gradient-to-b from-black/70 to-transparent'}`}
       >
         <nav className="container mx-auto flex min-h-20 items-center justify-between px-6" aria-label="Navegação principal">
-          <Link to="/" className="flex items-center gap-2 text-lg font-black tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff57]" aria-label="Fernando Parreiras — início">
-            <img src="/images/brand/fernando-parreiras-monogram-256.webp" alt="" width="40" height="40" className="h-10 w-10" decoding="async" />
-            <span className="text-white">Fernando</span><span className="text-[#d8ff57]">Parreiras</span>
-          </Link>
+          {isBookLanding ? (
+            <Link to="/" className="text-xs font-semibold uppercase tracking-[0.34em] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff57]" aria-label="Fernando Parreiras — início">Fernando Parreiras</Link>
+          ) : (
+            <Link to="/" className="flex items-center gap-2 text-lg font-black tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff57]" aria-label="Fernando Parreiras — início">
+              <img src="/images/brand/fernando-parreiras-monogram-256.webp" alt="" width="40" height="40" className="h-10 w-10" decoding="async" />
+              <span className="text-white">Fernando</span><span className="text-[#d8ff57]">Parreiras</span>
+            </Link>
+          )}
 
-          <div className="hidden items-center gap-6 lg:flex">
+          {isBookLanding ? <p className="hidden text-[10px] font-bold uppercase tracking-[0.28em] text-white/60 lg:block">Pessoas <span className="px-2 text-[#d8ff57]">·</span> Propósito <span className="px-2 text-[#d8ff57]">·</span> Vida real</p> : <div className="hidden items-center gap-6 lg:flex">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -111,7 +116,7 @@ const Header = () => {
             >
               Falar sobre um desafio <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          </div>
+          </div>}
 
           <button
             ref={menuButtonRef}

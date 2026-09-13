@@ -22,6 +22,7 @@ import EpitafioPage from '@/components/EpitafioPage';
 import AcademyLandingPage from '@/pages/AcademyLandingPage';
 import AboutPage from '@/pages/AboutPage';
 import ArticlePage from '@/pages/ArticlePage';
+import BookPage from '@/pages/BookPage';
 import BusinessHubPage from '@/pages/BusinessHubPage';
 import CasesPage from '@/pages/CasesPage';
 import ContactPage from '@/pages/ContactPage';
@@ -75,6 +76,7 @@ function SiteRoutes() {
           <Route path="/negocios" element={<BusinessHubPage />} />
           <Route path="/cases" element={<CasesPage />} />
           <Route path="/conteudos" element={<ContentHubPage />} />
+          <Route path="/livro-ser" element={<BookPage />} />
           <Route path="/sobre" element={<AboutPage />} />
           <Route path="/contato" element={<ContactPage />} />
           <Route path="/academy/ia-sem-confusao" element={<AcademyLandingPage />} />

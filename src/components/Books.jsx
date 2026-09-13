@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Book, FileText, ExternalLink, GraduationCap, FileCode, ArrowRight, Plus, Minus, Play, Headphones } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { trackEvent } from '@/lib/analytics';
 
 const Books = () => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -15,7 +16,8 @@ const Books = () => {
       width: 764,
       height: 1024,
       description: 'Quem é o seu SER? Uma reflexão profunda sobre identidade, propósito e como curtir a jornada da vida além de profissões e negócios.',
-      link: 'https://a.co/d/26dOrHC'
+      link: 'https://a.co/d/26dOrHC',
+      detailHref: '/livro-ser'
     },
     {
       title: 'JORNADA CTO',
@@ -249,17 +251,23 @@ const Books = () => {
                     {book.description}
                   </p>
                   
-                  <Button
-                    asChild
-                    variant="ghost"
-                    size="sm"
-                    className="w-full justify-between border border-white/10 hover:border-[#d8ff57]/50 hover:bg-[#d8ff57]/10 text-white hover:text-[#d8ff57] group/btn mt-auto"
-                  >
-                    <a href={book.link} target="_blank" rel="noopener noreferrer">
-                      Adquirir
-                      <ExternalLink className="w-3.5 h-3.5 ml-2 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
-                    </a>
-                  </Button>
+                  {book.detailHref ? (
+                    <div className="mt-auto space-y-3">
+                      <Button asChild size="sm" className="w-full justify-between bg-[#d8ff57] text-black hover:bg-white group/btn">
+                        <a href={book.detailHref} onClick={() => trackEvent('book_detail_click', { source: 'books_home' })}>Conhecer o livro <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1" /></a>
+                      </Button>
+                      <a href={book.link} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('book_amazon_click', { source: 'books_home' })} className="inline-flex min-h-10 w-full items-center justify-center gap-2 text-sm font-bold text-white/65 transition-colors hover:text-[#d8ff57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff57]">Comprar na Amazon <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>
+                    </div>
+                  ) : (
+                    <Button
+                      asChild
+                      variant="ghost"
+                      size="sm"
+                      className="w-full justify-between border border-white/10 hover:border-[#d8ff57]/50 hover:bg-[#d8ff57]/10 text-white hover:text-[#d8ff57] group/btn mt-auto"
+                    >
+                      <a href={book.link} target="_blank" rel="noopener noreferrer">Adquirir<ExternalLink className="w-3.5 h-3.5 ml-2 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" /></a>
+                    </Button>
+                  )}
                 </div>
               </div>
             </motion.div>
