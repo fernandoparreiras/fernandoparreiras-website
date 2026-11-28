@@ -1,6 +1,11 @@
 const SITE_URL = 'https://fernandoparreiras.com.br';
 
 export const ARTICLE_SHARE_INTENTS = Object.freeze({
+  "autonomia-profissional-tambem-e-saber-pedir-revisao": {
+    discussion: "Qual decisão da sua equipe teria sido melhor se alguém tivesse pedido uma revisão mais cedo?",
+    commercialCta: "Leve a discussão para sua equipe: converse com Fernando sobre formação, palestras e adoção de IA com responsabilidade.",
+    destination: "/contato/",
+  },
   "revisar-metas-quando-a-capacidade-de-execucao-muda": {
     discussion: "Quando sua equipe passa a executar mais, quem decide se o ganho vira volume, valor, qualidade, resiliência ou capacidade humana?",
     commercialCta: "Leve esta revisão para sua liderança, conselho ou evento: converse com Fernando sobre estratégia, metas, advisory, palestras e transformação responsável com IA.",
