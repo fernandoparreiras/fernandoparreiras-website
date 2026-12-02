@@ -1,6 +1,9 @@
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { getPublishedArticles } from './src/data/articles.js';
+import { scheduledArticles } from './src/data/scheduledArticles.js';
+import { ARTICLE_SHARE_INTENTS } from './src/lib/article-share-intents.js';
 import inlineEditPlugin from './plugins/visual-editor/vite-plugin-react-inline-editor.js';
 import editModeDevPlugin from './plugins/visual-editor/vite-plugin-edit-mode.js';
 import iframeRouteRestorationPlugin from './plugins/vite-plugin-iframe-route-restoration.js';
@@ -252,12 +255,37 @@ const addTransformIndexHtml = {
 	},
 };
 
+const scheduledArticlesPath = path.resolve(__dirname, 'src/data/scheduledArticles.js');
+const shareIntentsPath = path.resolve(__dirname, 'src/lib/article-share-intents.js');
+
+const publicEditorialContent = {
+  name: 'public-editorial-content',
+  apply: 'build',
+  enforce: 'pre',
+  load(id) {
+    if (id === scheduledArticlesPath) {
+      const published = new Set(getPublishedArticles(knowledgeBuildAt));
+      const dueArticles = scheduledArticles.filter((article) => published.has(article));
+      return `export const scheduledArticles = ${JSON.stringify(dueArticles)};`;
+    }
+    if (id === shareIntentsPath) {
+      const publicSlugs = new Set(getPublishedArticles(knowledgeBuildAt).map(({ slug }) => slug));
+      const intents = Object.fromEntries(
+        Object.entries(ARTICLE_SHARE_INTENTS).filter(([slug]) => publicSlugs.has(slug)),
+      );
+      return `export const ARTICLE_SHARE_INTENTS = Object.freeze(${JSON.stringify(intents)});`;
+    }
+    return null;
+  },
+};
+
 export default defineConfig({
 	define: {
 		'globalThis.__KNOWLEDGE_BUILD_AT__': JSON.stringify(knowledgeBuildAt),
 	},
 	plugins: [
 		...(isDev ? [inlineEditPlugin(), editModeDevPlugin(), iframeRouteRestorationPlugin(), selectionModePlugin()] : []),
+		publicEditorialContent,
 		react(),
 		...(isDev ? [addTransformIndexHtml] : [])
 	],

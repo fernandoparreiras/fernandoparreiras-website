@@ -11,7 +11,10 @@ import { aiCostCareerArticle } from "./aiCostCareerArticle.js";
 import { fdeCareerArticle } from "./fdeCareerArticle.js";
 import { reaLeadershipArticle } from "./reaLeadershipArticle.js";
 
+import { electricityAiFounderArticle } from "./electricityAiFounderArticle.js";
+
 export const scheduledArticles = [
+  electricityAiFounderArticle,
   agilityAiSdlcArticle,
   companyBrainFounderArticle,
   ...editorialBufferOctober2026,

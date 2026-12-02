@@ -73,14 +73,15 @@ const EXPECTED_SCHEDULE = [
     "o-valor-de-explicar-uma-decisao-dificil",
     "2026-11-30T09:00:00-03:00",
   ],
+  ["o-que-eu-perguntaria-antes-de-investir-na-usina-da-ia", "2026-12-01T22:46:00-03:00"],
   [
     "aprendizagem-de-equipe-precisa-sobreviver-a-troca-de-ferramenta",
     "2026-12-04T09:00:00-03:00",
   ],
 ];
 
-test("coleção editorial possui trinta e quatro artigos com especiais AI-native, FDE, REA, SDLC, Company Brain e democratização da IA", () => {
-  assert.equal(editorialArticles.length, 34);
+test("coleção editorial possui trinta e cinco artigos com especiais AI-native, FDE, REA, SDLC, Company Brain e democratização da IA", () => {
+  assert.equal(editorialArticles.length, 35);
 
   const countsByTrack = editorialArticles.reduce(
     (counts, article) => ({
@@ -92,7 +93,7 @@ test("coleção editorial possui trinta e quatro artigos com especiais AI-native
   assert.deepEqual(countsByTrack, {
     "carreira-ia": 10,
     "jovens-futuro": 3,
-    "lideranca-negocios": 17,
+    "lideranca-negocios": 18,
     "mudanca-carreira": 4,
   });
 });
@@ -195,8 +196,13 @@ test("artigos futuros permanecem fora do acervo até o horário agendado", () =>
     difficultDecisionRelease[0].slug,
     "o-valor-de-explicar-uma-decisao-dificil",
   );
-  assert.equal(immediatelyBeforeDecemberBufferRelease.length, 33);
-  assert.equal(decemberBufferRelease.length, 34);
+  assert.equal(getPublishedArticles("2026-12-01T22:45:59-03:00").length, 33);
+  assert.equal(
+    getPublishedArticles("2026-12-01T22:46:00-03:00")[0].slug,
+    "o-que-eu-perguntaria-antes-de-investir-na-usina-da-ia",
+  );
+  assert.equal(immediatelyBeforeDecemberBufferRelease.length, 34);
+  assert.equal(decemberBufferRelease.length, 35);
   assert.equal(
     decemberBufferRelease[0].slug,
     "aprendizagem-de-equipe-precisa-sobreviver-a-troca-de-ferramenta",
@@ -207,6 +213,6 @@ test("ativação usa o dia editorial e atualizações não antecedem a publicaç
   for (const article of scheduledArticles) {
     assert.equal(article.scheduledAt.slice(0, 10), article.publishedAt);
     assert.ok(article.updatedAt >= article.publishedAt);
-    assert.match(article.scheduledAt, /T(?:09:(?:00|23)|13:(?:30|35|46)|18:10|19:00):00-03:00$/);
+    assert.match(article.scheduledAt, /T(?:09:(?:00|23)|13:(?:30|35|46)|18:10|19:00|22:46):00-03:00$/);
   }
 });
