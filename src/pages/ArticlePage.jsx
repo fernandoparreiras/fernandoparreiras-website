@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet';
 import { ArrowLeft, ArrowRight, BookOpen, UserCheck } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import ArticleImageFullscreen from '@/components/knowledge/ArticleImageFullscreen';
 import ArticleCard from '@/components/knowledge/ArticleCard';
 import ArticleTags from '@/components/knowledge/ArticleTags';
 import ArticleUtilities from '@/components/knowledge/ArticleUtilities';
@@ -127,9 +128,18 @@ const ArticlePage = () => {
                 <div className="mt-7"><KnowledgeMeta article={article} /></div>
                 <ArticleTags tags={article.tags} className="mt-6" />
               </div>
-              <figure className="overflow-hidden border border-white/10">
-                <img src={article.image} alt={article.imageAlt} width="1122" height="1403" className={`aspect-[4/3] h-full w-full ${article.imageFit === 'contain' ? 'bg-black object-contain' : 'object-cover object-[50%_18%]'}`} />
-              </figure>
+              {article.expandableImage ? (
+                <figure className="min-w-0 border border-white/10 bg-black">
+                  <img src={article.image} alt={article.imageAlt} width={article.imageWidth} height={article.imageHeight} className="block h-auto w-full" />
+                  <figcaption className="flex justify-end border-t border-white/10 p-3">
+                    <ArticleImageFullscreen src={article.image} alt={article.imageAlt} />
+                  </figcaption>
+                </figure>
+              ) : (
+                <figure className="overflow-hidden border border-white/10">
+                  <img src={article.image} alt={article.imageAlt} width="1122" height="1403" className={`aspect-[4/3] h-full w-full ${article.imageFit === 'contain' ? 'bg-black object-contain' : 'object-cover object-[50%_18%]'}`} />
+                </figure>
+              )}
             </div>
           </div>
         </header>

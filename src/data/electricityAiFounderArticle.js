@@ -16,6 +16,9 @@ export const electricityAiFounderArticle = {
   "updatedAt": "2026-12-01",
   "scheduledAt": "2026-12-01T22:46:00-03:00",
   "image": "/images/articles/o-vale-do-tempo-da-inovacao.webp",
+  "expandableImage": true,
+  "imageWidth": 1800,
+  "imageHeight": 1200,
   "imageAlt": "Infográfico O vale do tempo da inovação, comparando os marcos da eletrificação com o caminho da IA generativa até a operação.",
   "nature": "Ensaio autoral com analogia histórica, cenário hipotético e recomendações profissionais.",
   "cta": {
@@ -78,8 +81,7 @@ export const electricityAiFounderArticle = {
         "1. [Smithsonian, Joseph W. Swan](https://americanhistory.si.edu/lighting/bios/swan.htm).",
         "2. [Smithsonian, Inventing Edison's Lamp](https://americanhistory.si.edu/lighting/19thcent/invent19.htm).",
         "3. [Smithsonian, comercialização, Holborn e Pearl Street](https://americanhistory.si.edu/lighting/19thcent/promo19.htm).",
-        "4. [Brynjolfsson, Rock e Syverson, The Productivity J-Curve, NBER](https://www.nber.org/papers/w25148).",
-        "[Abrir o infográfico completo em uma página](https://fernandoparreiras.com.br/images/articles/o-vale-do-tempo-da-inovacao.webp)."
+        "4. [Brynjolfsson, Rock e Syverson, The Productivity J-Curve, NBER](https://www.nber.org/papers/w25148)."
       ]
     }
   ]
