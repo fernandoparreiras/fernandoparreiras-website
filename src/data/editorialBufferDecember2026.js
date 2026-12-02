@@ -1,3 +1,5 @@
+import { leadershipLearningFromErrorArticle } from "./leadershipLearningFromErrorArticle.js";
+
 export const editorialBufferDecember2026 = [
   {
     slug: "aprendizagem-de-equipe-precisa-sobreviver-a-troca-de-ferramenta",
@@ -410,4 +412,5 @@ export const editorialBufferDecember2026 = [
       },
     ],
   },
+  leadershipLearningFromErrorArticle,
 ];
