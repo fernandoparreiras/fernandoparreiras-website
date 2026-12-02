@@ -49,7 +49,8 @@ function renderStaticArticle(article) {
         <p class="lede">${escapeHtml(article.excerpt)}</p>
         <div class="meta">Por Fernando Parreiras · ${article.readingMinutes} min de leitura · Publicado em ${escapeHtml(article.publishedAt)}</div>
         <div class="tags">${article.tags.map((tag) => `<span>#${escapeHtml(tag.replaceAll(' ', '-'))}</span>`).join('')}</div>
-        <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" width="1122" height="1403" />
+        <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" width="${article.imageWidth ?? 1122}" height="${article.imageHeight ?? 1403}" />
+        ${article.expandableImage ? `<p><a href="${escapeHtml(article.image)}">Abrir em tela cheia</a></p>` : ''}
       </header>
       ${articleBodyHtml(article)}
     </main>
