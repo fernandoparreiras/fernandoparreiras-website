@@ -31,8 +31,8 @@ test("fontes HTTPS viram links sem HTML arbitrário", () => {
 
 test("ensaios aprovados têm fontes diretas, nota e agenda sem colisões", () => {
   assert.equal(radarArticles.length, 3);
-  assert.equal(scheduledArticles.length, 30);
-  assert.equal(new Set(scheduledArticles.map((a) => a.scheduledAt)).size, 30);
+  assert.equal(scheduledArticles.length, 31);
+  assert.equal(new Set(scheduledArticles.map((a) => a.scheduledAt)).size, 31);
   for (const article of radarArticles) {
     const body = article.content
       .flatMap((section) => section.paragraphs)
@@ -166,6 +166,29 @@ test("revisão de metas possui evidências, limites, CTA de leads e agenda prote
   const imagePath = new URL(`../public${article.image}`, import.meta.url);
   assert.equal(fs.existsSync(imagePath), true, `ativo ausente: ${article.image}`);
   assert.ok(fs.statSync(imagePath).size > 0, `ativo vazio: ${article.image}`);
+});
+
+test("ensaio de autonomia preserva pedido de revisão, fontes, nota editorial e CTA", () => {
+  const article = scheduledArticles.find(
+    ({ slug }) => slug === "autonomia-profissional-tambem-e-saber-pedir-revisao",
+  );
+  assert.ok(article);
+  assert.equal(article.cta.href, "/contato/");
+  assert.ok(fs.existsSync(new URL(`../public${article.image}`, import.meta.url)));
+
+  const request = article.content.find(
+    ({ heading }) => heading === "Escreva o pedido em quatro linhas",
+  );
+  assert.match(request.paragraphs.join(" "), /pedido curto/);
+  assert.equal(request.bullets.length, 4);
+
+  const sources = article.content.find(({ heading }) => heading === "Fontes e natureza do texto");
+  assert.equal(
+    sources.paragraphs.flatMap(editorialSegments).filter(({ href }) => href).length,
+    5,
+  );
+  const note = article.content.find(({ heading }) => heading === "Nota editorial e de responsabilidade");
+  assert.match(note.paragraphs.join(" "), /sem revisão humana independente adicional/);
 });
 
 test("o especial de 10/09 só entra na fila com aprovação do conteúdo exato", () => {
