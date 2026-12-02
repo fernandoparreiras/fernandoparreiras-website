@@ -1,4 +1,9 @@
 export const ARTICLE_SHARE_INTENTS = Object.freeze({
+  "revisar-metas-quando-a-capacidade-de-execucao-muda": {
+    discussion: "Quando sua equipe passa a executar mais, quem decide se o ganho vira volume, valor, qualidade, resiliência ou capacidade humana?",
+    commercialCta: "Leve esta revisão para sua liderança, conselho ou evento: converse com Fernando sobre estratégia, metas, advisory, palestras e transformação responsável com IA.",
+    destination: "/contato/",
+  },
   'o-que-eu-perguntaria-antes-de-investir-na-usina-da-ia': {
     discussion: 'Que responsabilidade seu primeiro fluxo de IA já consegue assumir numa terça-feira comum?',
     commercialCta: 'Converse com Fernando sobre critérios de investimento e adoção de IA no seu negócio.',
