@@ -31,8 +31,8 @@ test("fontes HTTPS viram links sem HTML arbitrário", () => {
 
 test("ensaios aprovados têm fontes diretas, nota e agenda sem colisões", () => {
   assert.equal(radarArticles.length, 3);
-  assert.equal(scheduledArticles.length, 32);
-  assert.equal(new Set(scheduledArticles.map((a) => a.scheduledAt)).size, 32);
+  assert.equal(scheduledArticles.length, 33);
+  assert.equal(new Set(scheduledArticles.map((a) => a.scheduledAt)).size, 33);
   for (const article of radarArticles) {
     const body = article.content
       .flatMap((section) => section.paragraphs)
@@ -207,6 +207,23 @@ test("ensaio de liderança sobre erros preserva recomendações, fontes, nota e 
   const sources = article.content.find(({ heading }) => heading === "Fontes e natureza do texto");
   assert.equal(sources.paragraphs.flatMap(editorialSegments).filter(({ href }) => href).length, 7);
   const note = article.content.find(({ heading }) => heading === "Nota editorial e de responsabilidade");
+  assert.match(note.paragraphs.join(" "), /sem revisão humana independente adicional/);
+});
+
+test("balanço de carreira tem exercício completo, fontes e nota editorial", () => {
+  const article = scheduledArticles.find(
+    ({ slug }) => slug === "balanco-de-carreira-separar-atividade-entrega-e-contribuicao",
+  );
+  assert.ok(article);
+  assert.equal(article.cta.href, "/contato/");
+  assert.ok(fs.existsSync(new URL(`../public${article.image}`, import.meta.url)));
+
+  const exercise = article.content.find(({ heading }) => heading === "Faça um balanço de três situações");
+  assert.equal(exercise.bullets.length, 5);
+  const sources = article.content.find(({ heading }) => heading === "Fontes e natureza do texto");
+  assert.equal(sources.paragraphs.flatMap(editorialSegments).filter(({ href }) => href).length, 6);
+  const note = article.content.find(({ heading }) => heading === "Nota editorial e de responsabilidade");
+  assert.match(note.paragraphs.join(" "), /exemplo da analista é hipotético/);
   assert.match(note.paragraphs.join(" "), /sem revisão humana independente adicional/);
 });
 

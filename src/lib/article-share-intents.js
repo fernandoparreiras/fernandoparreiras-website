@@ -1,4 +1,9 @@
 export const ARTICLE_SHARE_INTENTS = Object.freeze({
+  "balanco-de-carreira-separar-atividade-entrega-e-contribuicao": {
+    discussion: "Qual entrega deste ano mudou uma decisão da sua equipe, e quem ajudou essa mudança a acontecer?",
+    commercialCta: "Converse com Fernando sobre formação, palestras e orientação de liderança para desenvolver carreira em equipes que usam IA.",
+    destination: "/contato/",
+  },
   "o-que-um-erro-bem-discutido-pode-ensinar-a-lideranca": {
     discussion: "Que decisão de liderança mudou de fato depois da última revisão de um erro na sua equipe?",
     commercialCta: "Leve esta conversa à sua liderança: fale com Fernando sobre advisory, formação e palestras em aprendizagem organizacional e adoção de IA.",
