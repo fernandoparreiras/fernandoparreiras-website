@@ -1,5 +1,6 @@
 import { careerContributionReviewArticle } from "./careerContributionReviewArticle.js";
 import { leadershipLearningFromErrorArticle } from "./leadershipLearningFromErrorArticle.js";
+import { meaningfulWorkAfterNoveltyArticle } from "./meaningfulWorkAfterNoveltyArticle.js";
 
 export const editorialBufferDecember2026 = [
   {
@@ -415,4 +416,5 @@ export const editorialBufferDecember2026 = [
   },
   leadershipLearningFromErrorArticle,
   careerContributionReviewArticle,
+  meaningfulWorkAfterNoveltyArticle,
 ];

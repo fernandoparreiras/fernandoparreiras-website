@@ -94,10 +94,14 @@ const EXPECTED_SCHEDULE = [
     "balanco-de-carreira-separar-atividade-entrega-e-contribuicao",
     "2026-12-20T09:00:00-03:00",
   ],
+  [
+    "trabalho-com-sentido-depois-do-entusiasmo-com-a-ferramenta",
+    "2026-12-24T09:00:00-03:00",
+  ],
 ];
 
-test("coleção editorial possui trinta e nove artigos com especiais AI-native, FDE, REA, SDLC, Company Brain e democratização da IA", () => {
-  assert.equal(editorialArticles.length, 39);
+test("coleção editorial possui quarenta artigos com especiais AI-native, FDE, REA, SDLC, Company Brain e democratização da IA", () => {
+  assert.equal(editorialArticles.length, 40);
 
   const countsByTrack = editorialArticles.reduce(
     (counts, article) => ({
@@ -107,7 +111,7 @@ test("coleção editorial possui trinta e nove artigos com especiais AI-native, 
     {},
   );
   assert.deepEqual(countsByTrack, {
-    "carreira-ia": 12,
+    "carreira-ia": 13,
     "jovens-futuro": 3,
     "lideranca-negocios": 20,
     "mudanca-carreira": 4,
@@ -183,6 +187,8 @@ test("artigos futuros permanecem fora do acervo até o horário agendado", () =>
   const learningFromErrorRelease = getPublishedArticles("2026-12-16T12:00:00Z");
   const immediatelyBeforeCareerReviewRelease = getPublishedArticles("2026-12-20T11:59:59.999Z");
   const careerReviewRelease = getPublishedArticles("2026-12-20T12:00:00Z");
+  const beforeMeaningfulWorkRelease = getPublishedArticles("2026-12-24T11:59:59.999Z");
+  const meaningfulWorkRelease = getPublishedArticles("2026-12-24T12:00:00Z");
 
   assert.equal(immediatelyBeforeFirstRelease.length, 6);
   assert.equal(firstRelease.length, 7);
@@ -258,6 +264,9 @@ test("artigos futuros permanecem fora do acervo até o horário agendado", () =>
   assert.deepEqual(immediatelyBeforeCareerReviewRelease, learningFromErrorRelease);
   assert.equal(careerReviewRelease.length, 39);
   assert.equal(careerReviewRelease[0].slug, "balanco-de-carreira-separar-atividade-entrega-e-contribuicao");
+  assert.deepEqual(beforeMeaningfulWorkRelease, careerReviewRelease);
+  assert.equal(meaningfulWorkRelease.length, 40);
+  assert.equal(meaningfulWorkRelease[0].slug, "trabalho-com-sentido-depois-do-entusiasmo-com-a-ferramenta");
 });
 
 test("ativação usa o dia editorial e atualizações não antecedem a publicação", () => {
