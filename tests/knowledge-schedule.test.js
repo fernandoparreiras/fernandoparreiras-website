@@ -98,10 +98,14 @@ const EXPECTED_SCHEDULE = [
     "trabalho-com-sentido-depois-do-entusiasmo-com-a-ferramenta",
     "2026-12-24T09:00:00-03:00",
   ],
+  [
+    "preparar-o-proximo-ciclo-sem-transformar-previsao-em-compromisso",
+    "2026-12-28T09:00:00-03:00",
+  ],
 ];
 
-test("coleção editorial possui quarenta artigos com especiais AI-native, FDE, REA, SDLC, Company Brain e democratização da IA", () => {
-  assert.equal(editorialArticles.length, 40);
+test("coleção editorial possui quarenta e um artigos com especiais AI-native, FDE, REA, SDLC, Company Brain e democratização da IA", () => {
+  assert.equal(editorialArticles.length, 41);
 
   const countsByTrack = editorialArticles.reduce(
     (counts, article) => ({
@@ -113,7 +117,7 @@ test("coleção editorial possui quarenta artigos com especiais AI-native, FDE, 
   assert.deepEqual(countsByTrack, {
     "carreira-ia": 13,
     "jovens-futuro": 3,
-    "lideranca-negocios": 20,
+    "lideranca-negocios": 21,
     "mudanca-carreira": 4,
   });
 });
@@ -189,6 +193,8 @@ test("artigos futuros permanecem fora do acervo até o horário agendado", () =>
   const careerReviewRelease = getPublishedArticles("2026-12-20T12:00:00Z");
   const beforeMeaningfulWorkRelease = getPublishedArticles("2026-12-24T11:59:59.999Z");
   const meaningfulWorkRelease = getPublishedArticles("2026-12-24T12:00:00Z");
+  const beforeNextCycleRelease = getPublishedArticles("2026-12-28T11:59:59.999Z");
+  const nextCycleForecastRelease = getPublishedArticles("2026-12-28T12:00:00Z");
 
   assert.equal(immediatelyBeforeFirstRelease.length, 6);
   assert.equal(firstRelease.length, 7);
@@ -267,6 +273,9 @@ test("artigos futuros permanecem fora do acervo até o horário agendado", () =>
   assert.deepEqual(beforeMeaningfulWorkRelease, careerReviewRelease);
   assert.equal(meaningfulWorkRelease.length, 40);
   assert.equal(meaningfulWorkRelease[0].slug, "trabalho-com-sentido-depois-do-entusiasmo-com-a-ferramenta");
+  assert.deepEqual(beforeNextCycleRelease, meaningfulWorkRelease);
+  assert.equal(nextCycleForecastRelease.length, 41);
+  assert.equal(nextCycleForecastRelease[0].slug, "preparar-o-proximo-ciclo-sem-transformar-previsao-em-compromisso");
 });
 
 test("ativação usa o dia editorial e atualizações não antecedem a publicação", () => {

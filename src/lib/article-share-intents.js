@@ -1,4 +1,9 @@
 export const ARTICLE_SHARE_INTENTS = Object.freeze({
+  "preparar-o-proximo-ciclo-sem-transformar-previsao-em-compromisso": {
+    discussion: "Qual data do próximo ciclo sua equipe precisa esclarecer com quem já está se organizando em torno dela?",
+    commercialCta: "Converse com Fernando sobre estratégia, desenho do próximo ciclo, formação, palestras e adoção responsável de IA.",
+    destination: "/contato/",
+  },
   "trabalho-com-sentido-depois-do-entusiasmo-com-a-ferramenta": {
     discussion: "Que parte do trabalho da sua equipe merece mais atenção depois que a ferramenta de IA virou rotina?",
     commercialCta: "Converse com Fernando sobre formação, palestras e advisory para redesenhar o trabalho em equipes que usam IA.",

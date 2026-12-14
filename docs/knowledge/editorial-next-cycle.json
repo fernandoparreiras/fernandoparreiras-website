@@ -73,14 +73,12 @@
     {
       "slug": "trabalho-com-sentido-depois-do-entusiasmo-com-a-ferramenta",
       "scheduledAt": "2026-12-24T09:00:00-03:00"
-    }
-  ],
-  "planned": [
+    },
     {
-      "title": "Preparar o próximo ciclo sem transformar previsão em compromisso",
-      "scheduledAt": "2026-12-28T09:00:00-03:00",
-      "status": "planned"
+      "slug": "preparar-o-proximo-ciclo-sem-transformar-previsao-em-compromisso",
+      "scheduledAt": "2026-12-28T09:00:00-03:00"
     }
   ],
+  "planned": [],
   "ownerRole": "editorial-fernando"
 }
