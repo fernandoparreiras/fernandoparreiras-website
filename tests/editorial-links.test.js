@@ -31,8 +31,8 @@ test("fontes HTTPS viram links sem HTML arbitrário", () => {
 
 test("ensaios aprovados têm fontes diretas, nota e agenda sem colisões", () => {
   assert.equal(radarArticles.length, 3);
-  assert.equal(scheduledArticles.length, 34);
-  assert.equal(new Set(scheduledArticles.map((a) => a.scheduledAt)).size, 34);
+  assert.equal(scheduledArticles.length, 35);
+  assert.equal(new Set(scheduledArticles.map((a) => a.scheduledAt)).size, 35);
   for (const article of radarArticles) {
     const body = article.content
       .flatMap((section) => section.paragraphs)
@@ -243,6 +243,25 @@ test("ensaio sobre sentido no trabalho tem exercício, fontes e nota editorial",
   assert.equal(sources.paragraphs.flatMap(editorialSegments).filter(({ href }) => href).length, 5);
   const note = article.content.find(({ heading }) => heading === "Nota editorial e de responsabilidade");
   assert.match(note.paragraphs.join(" "), /equipe de visitas técnicas é hipotético/);
+  assert.match(note.paragraphs.join(" "), /sem revisão humana independente adicional/);
+});
+
+test("ensaio de fechamento tem roteiro de revisão, fontes e nota editorial", () => {
+  const article = scheduledArticles.find(
+    ({ slug }) => slug === "preparar-o-proximo-ciclo-sem-transformar-previsao-em-compromisso",
+  );
+  assert.ok(article);
+  assert.equal(article.cta.href, "/contato/");
+  assert.ok(fs.existsSync(new URL(`../public${article.image}`, import.meta.url)));
+
+  const questions = article.content.find(
+    ({ heading }) => heading === "Mantenha um registro que permita revisar a decisão",
+  );
+  assert.equal(questions.bullets.length, 5);
+  const sources = article.content.find(({ heading }) => heading === "Fontes e natureza do texto");
+  assert.equal(sources.paragraphs.flatMap(editorialSegments).filter(({ href }) => href).length, 6);
+  const note = article.content.find(({ heading }) => heading === "Nota editorial e de responsabilidade");
+  assert.match(note.paragraphs.join(" "), /cadastro de fornecedores.*hipotéticos/);
   assert.match(note.paragraphs.join(" "), /sem revisão humana independente adicional/);
 });
 
