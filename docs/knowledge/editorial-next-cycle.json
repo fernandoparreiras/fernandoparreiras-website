@@ -57,19 +57,17 @@
     {
       "slug": "revisar-metas-quando-a-capacidade-de-execucao-muda",
       "scheduledAt": "2026-12-08T09:00:00-03:00"
+    },
+    {
+      "slug": "autonomia-profissional-tambem-e-saber-pedir-revisao",
+      "scheduledAt": "2026-12-12T09:00:00-03:00"
+    },
+    {
+      "slug": "o-que-um-erro-bem-discutido-pode-ensinar-a-lideranca",
+      "scheduledAt": "2026-12-16T09:00:00-03:00"
     }
   ],
   "planned": [
-    {
-      "title": "Autonomia profissional também é saber pedir revisão",
-      "scheduledAt": "2026-12-12T09:00:00-03:00",
-      "status": "planned"
-    },
-    {
-      "title": "O que um erro bem discutido pode ensinar à liderança",
-      "scheduledAt": "2026-12-16T09:00:00-03:00",
-      "status": "planned"
-    },
     {
       "title": "Balanço de carreira: separar atividade, entrega e contribuição",
       "scheduledAt": "2026-12-20T09:00:00-03:00",

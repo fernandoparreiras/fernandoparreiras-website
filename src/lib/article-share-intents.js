@@ -1,4 +1,14 @@
 export const ARTICLE_SHARE_INTENTS = Object.freeze({
+  "o-que-um-erro-bem-discutido-pode-ensinar-a-lideranca": {
+    discussion: "Que decisão de liderança mudou de fato depois da última revisão de um erro na sua equipe?",
+    commercialCta: "Leve esta conversa à sua liderança: fale com Fernando sobre advisory, formação e palestras em aprendizagem organizacional e adoção de IA.",
+    destination: "/contato/",
+  },
+  "autonomia-profissional-tambem-e-saber-pedir-revisao": {
+    discussion: "Qual decisão da sua equipe teria sido melhor se alguém tivesse pedido uma revisão mais cedo?",
+    commercialCta: "Leve a discussão para sua equipe: converse com Fernando sobre formação, palestras e adoção de IA com responsabilidade.",
+    destination: "/contato/",
+  },
   "revisar-metas-quando-a-capacidade-de-execucao-muda": {
     discussion: "Quando sua equipe passa a executar mais, quem decide se o ganho vira volume, valor, qualidade, resiliência ou capacidade humana?",
     commercialCta: "Leve esta revisão para sua liderança, conselho ou evento: converse com Fernando sobre estratégia, metas, advisory, palestras e transformação responsável com IA.",

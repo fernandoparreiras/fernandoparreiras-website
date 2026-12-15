@@ -1,3 +1,5 @@
+import { leadershipLearningFromErrorArticle } from "./leadershipLearningFromErrorArticle.js";
+
 export const editorialBufferDecember2026 = [
   {
     slug: "aprendizagem-de-equipe-precisa-sobreviver-a-troca-de-ferramenta",
@@ -308,4 +310,107 @@ export const editorialBufferDecember2026 = [
       },
     ],
   },
+  {
+    slug: "autonomia-profissional-tambem-e-saber-pedir-revisao",
+    title: "Autonomia profissional também é saber pedir revisão",
+    excerpt:
+      "Quem ganha autonomia aprende a reconhecer quando uma decisão precisa de outro olhar. O pedido de revisão funciona melhor quando chega antes do compromisso, aponta a dúvida e diz quem pode decidir.",
+    track: "carreira-ia",
+    category: "Carreira com IA",
+    format: "Ensaio prático",
+    tags: ["autonomia profissional", "revisão entre pares", "julgamento com IA"],
+    readingMinutes: 8,
+    publishedAt: "2026-12-12",
+    updatedAt: "2026-12-12",
+    scheduledAt: "2026-12-12T09:00:00-03:00",
+    image: "/images/em-cena/fernando-parreiras-palestra-microfone-1600.webp",
+    imageAlt: "Fernando Parreiras falando ao microfone.",
+    nature:
+      "Reflexão autoral sobre autonomia profissional, revisão entre pares e responsabilidade por decisões em equipes que trabalham com IA.",
+    cta: {
+      label: "Levar esta conversa à sua equipe",
+      href: "/contato/",
+    },
+    content: [
+      {
+        heading: "O melhor momento para pedir revisão é quando ela ainda pode mudar a decisão",
+        paragraphs: [
+          "Imagine que você esteja terminando uma proposta para um cliente. A solução está bem explicada e a IA ajudou a organizar o cronograma. Sobrou uma dúvida: o prazo apresentado pressupõe que o cliente libere acesso aos dados na primeira semana. Ninguém confirmou essa condição. Você pode passar mais uma hora melhorando os slides ou usar dez minutos para descobrir quem consegue validar a premissa.",
+          "Quando a dúvida aparece, o resultado ainda parece perto de ficar pronto. A tentação é resolver tudo primeiro, enviar para alguém dar uma olhada e interpretar o silêncio como concordância. Nesse ponto, a revisão chega tarde. Às vezes, a proposta já ganhou um prazo no calendário e o cliente já ouviu uma promessa.",
+          "Autonomia profissional inclui saber interromper esse caminho no momento em que ainda há escolha. Quem pede uma revisão específica continua conduzindo o trabalho e dá à outra pessoa condições de contribuir.",
+        ],
+        quote: "Um bom pedido de revisão chega enquanto ainda dá tempo de mudar a decisão.",
+      },
+      {
+        heading: "Descubra qual ajuda você precisa",
+        paragraphs: [
+          "Liu e colegas estudaram diferentes formas de buscar ajuda no trabalho. Em um estudo de campo e três experimentos com cenários, distinguiram o pedido de orientação para resolver um problema do pedido para que alguém entregue a solução. No estudo de campo, cada forma se relacionou de modo diferente com a percepção de competência e com avaliações de desempenho. Em outro estudo, Geller e Bamberger acompanharam 110 profissionais recém-contratados de atendimento e não encontraram um efeito geral de pedir ajuda sobre o desempenho. As associações variaram conforme a lógica do pedido.",
+          "Se a decisão está no seu mandato e falta um método, peça um critério e aplique-o. Se falta uma informação que só outra área tem, peça a verificação daquela premissa. Se a autorização pertence a outra pessoa, leve a decisão a ela com a melhor recomendação que você consegue formular. Em uma urgência, peça ajuda imediatamente pelo canal indicado, mesmo que ainda faltem detalhes.",
+          "Essa distinção ajuda quem está começando ou mudou de área. Uma dúvida sobre critério pode virar aprendizado para a próxima entrega. Uma autoridade que você não possui precisa ser identificada mesmo quando você já sabe qual alternativa recomendaria.",
+        ],
+      },
+      {
+        heading: "Use o impacto da decisão para escolher o momento",
+        paragraphs: [
+          "Um rascunho interno que pode ser corrigido em minutos permite experimentar e voltar com algo concreto. Uma recomendação que outras áreas usarão para organizar seu trabalho pede revisão enquanto método e premissas ainda podem mudar. Uma entrega que envolve dados sensíveis, dinheiro ou um compromisso externo exige os responsáveis definidos para o contexto antes de qualquer ação.",
+          "Para escolher a hora, imagine a correção depois da entrega. Quem teria de refazer seu trabalho? Quem receberia a informação ou arcaria com o erro? Se o custo cair sobre outras pessoas, dê a elas ou às pessoas encarregadas de protegê-las uma oportunidade real de participar. Combine o prazo da revisão antes de prometer o prazo da entrega.",
+          "A IA pode apontar perguntas, simular objeções e comparar alternativas. Ela não conhece necessariamente as condições de um acordo nem tem autoridade para liberar uma proposta. Quando a dúvida está em uma fonte interna, num limite de acesso ou numa responsabilidade formal, procure a pessoa ou o registro competente pelo canal permitido.",
+        ],
+      },
+      {
+        heading: "Escreva o pedido em quatro linhas",
+        paragraphs: [
+          "Um pedido curto dá ao revisor uma maneira de começar. Se o documento for longo, indique a página, a célula, a decisão ou o trecho que merece atenção.",
+        ],
+        bullets: [
+          "Decisão que preciso tomar. Diga o que será enviado, alterado ou escolhido e até quando.",
+          "Minha recomendação. Explique a opção preferida e compartilhe uma evidência acessível ao revisor.",
+          "Dúvida que muda o resultado. Diga exatamente o que merece contestação ou confirmação e por quê.",
+          "O que preciso de você. Especifique se procura orientação, checagem técnica ou aprovação formal e combine o retorno.",
+        ],
+      },
+      {
+        heading: "A proposta fica melhor antes de ganhar mais slides",
+        paragraphs: [
+          "No exemplo da proposta, o pedido poderia ser: “Quero fechar o prazo até amanhã às 11h. Minha recomendação é manter a data apenas se os acessos forem liberados na primeira semana. O plano de implantação está na página quatro. Você consegue confirmar com o cliente se essa premissa é realista ou sugerir um prazo condicionado?”",
+          "A pessoa que conhece a implantação pode avaliar a dependência. Quem tem autoridade comercial decide se a proposta pode incluir a condição e como comunicá-la. Se o acesso ainda não tiver sido confirmado, uma alternativa é propor duas etapas: uma data para o diagnóstico e uma estimativa de implementação condicionada ao que o diagnóstico mostrar.",
+          "O trabalho de quem pediu revisão continua depois da resposta. Vale registrar a premissa corrigida, atualizar a recomendação, procurar o responsável pela aprovação quando necessário e avisar quem depende da versão final. Na próxima proposta, a dependência passa a ser uma pergunta de início de projeto.",
+        ],
+      },
+      {
+        heading: "Lideranças também precisam mostrar o que a revisão mudou",
+        paragraphs: [
+          "Pedir revisão tem um custo social quando as dúvidas são recebidas com impaciência ou usadas para avaliar a pessoa inteira. Em um estudo de campo de 51 equipes de uma empresa industrial, Amy Edmondson encontrou uma associação entre segurança psicológica e comportamentos de aprendizagem. O recorte ajuda a entender por que dar permissão para perguntar no papel pode ser insuficiente.",
+          "Em um experimento de campo longitudinal, Coutifaris e Grant encontraram maior segurança psicológica depois de um ano em equipes cujos líderes foram designados aleatoriamente a compartilhar críticas que haviam recebido sobre o próprio trabalho. Pedir feedback, por si só, não produziu o mesmo efeito naquele estudo.",
+          "Uma aplicação simples é mostrar uma decisão recente que mudou depois de uma boa pergunta e dizer o que a equipe fará de modo diferente. Em equipes que usam IA, vale também tornar explícito quem orienta, quem revisa e quem autoriza as decisões com consequências relevantes. Assim, alguém que acabou de entrar pode procurar a pessoa certa sem depender de conhecer a hierarquia inteira.",
+        ],
+      },
+      {
+        heading: "O que você aprende depois do retorno",
+        paragraphs: [
+          "Escolha uma entrega desta semana que ainda possa mudar. Antes de enviá-la, identifique a premissa mais importante que você não consegue validar sozinho. Peça uma revisão delimitada, escute o motivo da observação e escolha o que ajustar. Ao fechar a entrega, anote a pergunta que faria mais cedo da próxima vez.",
+          "Em qual decisão do seu time uma pergunta antecipada evitaria a próxima rodada de retrabalho? Se quiser levar o tema para uma formação, uma palestra ou uma conversa de liderança sobre autonomia e adoção de IA, [fale comigo pelo site](https://fernandoparreiras.com.br/contato/).",
+        ],
+      },
+      {
+        heading: "Fontes e natureza do texto",
+        paragraphs: [
+          "1. [Yihao Liu e colegas — Asking how to fish vs. asking for fish](https://onlinelibrary.wiley.com/doi/10.1111/peps.12479). Estudo de campo e três experimentos com cenários sobre tipos de pedido de ajuda no trabalho, percepções de competência e avaliações de desempenho. A pesquisa não estabelece que um tipo de pedido seja sempre preferível em qualquer contexto.",
+          "2. [Dvora Geller e Peter A. Bamberger — The impact of help seeking on individual task performance](https://pubmed.ncbi.nlm.nih.gov/22082458/). Estudo prospectivo com 110 profissionais recém-contratados de atendimento ao cliente, com resultados que variaram conforme a lógica de busca de ajuda. O recorte limita a extrapolação para outras funções.",
+          "3. [Amy Edmondson — Psychological Safety and Learning Behavior in Work Teams](https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Performance/Edmondson%20Psychological%20safety.pdf). Estudo de campo de 51 equipes em uma empresa industrial. A associação observada entre segurança psicológica e aprendizagem não estima o efeito de um modelo específico de revisão em outras organizações.",
+          "4. [Constantinos G. V. Coutifaris e Adam M. Grant — Taking Your Team Behind the Curtain](https://pubsonline.informs.org/doi/10.1287/orsc.2021.1498). Pesquisa sobre comportamentos de liderança, com experimento de campo longitudinal que distingue compartilhar críticas recebidas de apenas solicitar feedback. O efeito avaliado foi a segurança psicológica no contexto do estudo.",
+          "5. [NIST — AI Risk Management Framework 1.0, Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Os itens Govern 3.2 e Map 3.5 orientam a diferenciação de papéis e a definição de processos de supervisão humana em sistemas de IA. A referência é um framework voluntário, e sua aplicação a pedidos de revisão neste artigo é uma leitura prática.",
+          "A proposta em quatro linhas, os critérios de impacto e o caso comercial são uma síntese editorial para uso prático. O caso é hipotético.",
+        ],
+      },
+      {
+        heading: "Nota editorial e de responsabilidade",
+        paragraphs: [
+          "Este ensaio tem finalidade informativa. Pedidos de revisão e decisões devem seguir as responsabilidades e as regras da organização, especialmente quando envolvem dados, clientes ou compromissos formais.",
+          "Pesquisa, estrutura, redação e checagem factual em 28/11/2026 tiveram assistência de IA, sem revisão humana independente adicional. Fernando Parreiras mantém interesse profissional e comercial em liderança, formação, palestras, advisory e adoção de IA. A versão integra a reserva editorial autorizada para publicação em 12/12/2026.",
+        ],
+      },
+    ],
+  },
+  leadershipLearningFromErrorArticle,
 ];

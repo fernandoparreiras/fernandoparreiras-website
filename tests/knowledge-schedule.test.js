@@ -82,10 +82,18 @@ const EXPECTED_SCHEDULE = [
     "revisar-metas-quando-a-capacidade-de-execucao-muda",
     "2026-12-08T09:00:00-03:00",
   ],
+  [
+    "autonomia-profissional-tambem-e-saber-pedir-revisao",
+    "2026-12-12T09:00:00-03:00",
+  ],
+  [
+    "o-que-um-erro-bem-discutido-pode-ensinar-a-lideranca",
+    "2026-12-16T09:00:00-03:00",
+  ],
 ];
 
-test("coleção editorial possui trinta e seis artigos com especiais AI-native, FDE, REA, SDLC, Company Brain e democratização da IA", () => {
-  assert.equal(editorialArticles.length, 36);
+test("coleção editorial possui trinta e oito artigos com especiais AI-native, FDE, REA, SDLC, Company Brain e democratização da IA", () => {
+  assert.equal(editorialArticles.length, 38);
 
   const countsByTrack = editorialArticles.reduce(
     (counts, article) => ({
@@ -95,9 +103,9 @@ test("coleção editorial possui trinta e seis artigos com especiais AI-native, 
     {},
   );
   assert.deepEqual(countsByTrack, {
-    "carreira-ia": 10,
+    "carreira-ia": 11,
     "jovens-futuro": 3,
-    "lideranca-negocios": 19,
+    "lideranca-negocios": 20,
     "mudanca-carreira": 4,
   });
 });
@@ -161,6 +169,14 @@ test("artigos futuros permanecem fora do acervo até o horário agendado", () =>
     "2026-12-08T11:59:59Z",
   );
   const goalsReviewRelease = getPublishedArticles("2026-12-08T12:00:00Z");
+  const immediatelyBeforeAutonomyRelease = getPublishedArticles(
+    "2026-12-12T11:59:59.999Z",
+  );
+  const autonomyRelease = getPublishedArticles("2026-12-12T12:00:00Z");
+  const immediatelyBeforeLearningFromErrorRelease = getPublishedArticles(
+    "2026-12-16T11:59:59.999Z",
+  );
+  const learningFromErrorRelease = getPublishedArticles("2026-12-16T12:00:00Z");
 
   assert.equal(immediatelyBeforeFirstRelease.length, 6);
   assert.equal(firstRelease.length, 7);
@@ -220,6 +236,18 @@ test("artigos futuros permanecem fora do acervo até o horário agendado", () =>
   assert.equal(
     goalsReviewRelease[0].slug,
     "revisar-metas-quando-a-capacidade-de-execucao-muda",
+  );
+  assert.deepEqual(immediatelyBeforeAutonomyRelease, goalsReviewRelease);
+  assert.equal(autonomyRelease.length, 37);
+  assert.equal(
+    autonomyRelease[0].slug,
+    "autonomia-profissional-tambem-e-saber-pedir-revisao",
+  );
+  assert.deepEqual(immediatelyBeforeLearningFromErrorRelease, autonomyRelease);
+  assert.equal(learningFromErrorRelease.length, 38);
+  assert.equal(
+    learningFromErrorRelease[0].slug,
+    "o-que-um-erro-bem-discutido-pode-ensinar-a-lideranca",
   );
 });
 

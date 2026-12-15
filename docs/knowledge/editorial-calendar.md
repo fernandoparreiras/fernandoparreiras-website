@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Coleção de 36 artigos completos: seis originais e trinta entradas com horário editorial, incluindo especiais. Aprovação autoral e de integração recebida de Fernando Parreiras em 28/08/2026, 02/09/2026, 10/09/2026, 15/09/2026, 18/09/2026, 20/10/2026, 24/10/2026 e 03/11/2026 para os respectivos lotes; a atualização operacional de 20/10/2026 autoriza esta sessão a manter a reserva móvel de textos completos. A agenda foi conciliada com Tech Human e Trustyu Forge; o especial canônico sobre Forward Deployed Engineer entra em 20/09/2026 às 13h30 no horário de São Paulo. Os dois textos preparados em 08/11/2026 foram integrados pela PR #67 no SHA `a70198a802196f1ff05ece6610379f99c83f124c`; a publicação de cada um continua submetida ao respectivo horário e aos gates do site oficial.
+Coleção de 38 artigos completos: seis originais e trinta e duas entradas com horário editorial, incluindo especiais. Aprovação autoral e de integração recebida de Fernando Parreiras em 28/08/2026, 02/09/2026, 10/09/2026, 15/09/2026, 18/09/2026, 20/10/2026, 24/10/2026 e 03/11/2026 para os respectivos lotes; a atualização operacional de 20/10/2026 autoriza esta sessão a manter a reserva móvel de textos completos. A agenda foi conciliada com Tech Human e Trustyu Forge; o especial canônico sobre Forward Deployed Engineer entra em 20/09/2026 às 13h30 no horário de São Paulo. Os dois textos preparados em 08/11/2026 foram integrados pela PR #67 no SHA `a70198a802196f1ff05ece6610379f99c83f124c`; a publicação de cada um continua submetida ao respectivo horário e aos gates do site oficial.
 
 Em 02/09/2026, a campanha Technical Product Owner / AI-Native Product Lead foi antecipada por decisão editorial explícita. O artigo autoral entra às 09h23 BRT, depois do texto já agendado para o mesmo dia. A exceção regulariza um especial aprovado e não autoriza antecipações automáticas futuras.
 
@@ -45,6 +45,8 @@ Em 08/11/2026, Fernando autorizou antecipar exclusivamente o especial autoral �
 | 1 dez. 2026, 22h46 | Negócios e liderança | O que eu perguntaria antes de investir na “usina” da IA | Especial integrado pela PR #74 |
 | 4 dez. 2026 | Negócios e liderança | Aprendizagem de equipe precisa sobreviver à troca de ferramenta | Integrado pela PR #72 no SHA `90547e44fd656f6eb98cc50a160841d4f0e747c1` — publicação protegida até `scheduledAt` |
 | 8 dez. 2026 | Negócios e liderança | Revisar metas quando a capacidade de execução muda | Reserva preparada em 24/11 — integração não equivale a publicação |
+| 12 dez. 2026 | Carreira com IA | Autonomia profissional também é saber pedir revisão | Reserva preparada localmente em 28/11 |
+| 16 dez. 2026 | Negócios e liderança | O que um erro bem discutido pode ensinar à liderança | Reserva preparada localmente em 02/12 |
 
 ## Contrato de publicação
 
@@ -95,3 +97,11 @@ O ensaio completo “Aprendizagem de equipe precisa sobreviver à troca de ferra
 ## Extensão da reserva — 24/11/2026
 
 O ensaio completo “Revisar metas quando a capacidade de execução muda” foi preparado para 08/12/2026 às 09h BRT, quando a pauta entrou na janela móvel de 14 dias. O recorte trata da decisão de realocar capacidade entre valor, qualidade, resiliência e capacidade humana; não repete a priorização anterior à automação de 10/11, a passagem de experimento para operação de 26/11 nem a preservação de aprendizagem durante troca de ferramenta de 04/12. Até a integração em `main`, o artigo permanece apenas preparado; depois da integração, o gate temporal deve mantê-lo ausente de rota, busca, RSS, sitemap e `llms.txt` até `scheduledAt`.
+
+## Extensão da reserva — 28/11/2026
+
+O ensaio completo “Autonomia profissional também é saber pedir revisão” foi preparado localmente para 12/12/2026 às 09h BRT. O texto trata de decidir quando procurar outra pessoa, de delimitar a pergunta e de encaminhar a decisão a quem tem autoridade. A reserva de 08/12 permanece registrada separadamente na PR #73.
+
+## Extensão da reserva — 02/12/2026
+
+O ensaio “O que um erro bem discutido pode ensinar à liderança” foi preparado localmente para 16/12/2026 às 09h BRT. O texto acompanha um quase-incidente hipotético, da reconstrução dos fatos à verificação das mudanças decididas pela liderança. A base local preserva o especial de 01/12 e reúne as reservas de 08, 12 e 16/12 para validação.
