@@ -47,6 +47,9 @@ Em 08/11/2026, Fernando autorizou antecipar exclusivamente o especial autoral �
 | 8 dez. 2026 | Negócios e liderança | Revisar metas quando a capacidade de execução muda | Reserva preparada em 24/11 — integração não equivale a publicação |
 | 12 dez. 2026 | Carreira com IA | Autonomia profissional também é saber pedir revisão | Reserva preparada localmente em 28/11 |
 | 16 dez. 2026 | Negócios e liderança | O que um erro bem discutido pode ensinar à liderança | Reserva preparada localmente em 02/12 |
+| 20 dez. 2026 | Carreira com IA | Balanço de carreira: separar atividade, entrega e contribuição | Reserva preparada localmente em 07/12 |
+| 24 dez. 2026 | Carreira com IA | Trabalho com sentido depois do entusiasmo com a ferramenta | Reserva preparada localmente em 10/12 |
+| 28 dez. 2026 | Negócios e liderança | Preparar o próximo ciclo sem transformar previsão em compromisso | Reserva preparada localmente em 14/12 |
 
 ## Contrato de publicação
 
@@ -105,3 +108,15 @@ O ensaio completo “Autonomia profissional também é saber pedir revisão” f
 ## Extensão da reserva — 02/12/2026
 
 O ensaio “O que um erro bem discutido pode ensinar à liderança” foi preparado localmente para 16/12/2026 às 09h BRT. O texto acompanha um quase-incidente hipotético, da reconstrução dos fatos à verificação das mudanças decididas pela liderança. A base local preserva o especial de 01/12 e reúne as reservas de 08, 12 e 16/12 para validação.
+
+## Extensão da reserva — 07/12/2026
+
+O ensaio completo “Balanço de carreira: separar atividade, entrega e contribuição” foi preparado localmente para 20/12/2026 às 09h de Brasília. O texto traz um caso hipotético, um exercício de registro de evidências e critérios para reconhecer contribuições compartilhadas. A integração à `main` está pendente.
+
+## Extensão da reserva — 10/12/2026
+
+O ensaio completo “Trabalho com sentido depois do entusiasmo com a ferramenta” foi preparado localmente para 24/12/2026 às 09h de Brasília. O caso hipotético de uma equipe de atendimento e visitas técnicas propõe rever tarefas, responsabilidades e condições de trabalho depois da adoção de IA. A integração à `main` está pendente.
+
+## Extensão da reserva — 14/12/2026
+
+O ensaio completo “Preparar o próximo ciclo sem transformar previsão em compromisso” foi preparado localmente para 28/12/2026 às 09h de Brasília. O caso hipotético e o roteiro de revisão tratam de previsão, meta, acordo de entrega e sinais para atualizar o plano. Esta é a última pauta do ciclo aprovado. A integração à `main` está pendente.

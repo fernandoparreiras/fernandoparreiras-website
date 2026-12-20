@@ -1,4 +1,19 @@
 export const ARTICLE_SHARE_INTENTS = Object.freeze({
+  "preparar-o-proximo-ciclo-sem-transformar-previsao-em-compromisso": {
+    discussion: "Qual data do próximo ciclo sua equipe precisa esclarecer com quem já está se organizando em torno dela?",
+    commercialCta: "Converse com Fernando sobre estratégia, desenho do próximo ciclo, formação, palestras e adoção responsável de IA.",
+    destination: "/contato/",
+  },
+  "trabalho-com-sentido-depois-do-entusiasmo-com-a-ferramenta": {
+    discussion: "Que parte do trabalho da sua equipe merece mais atenção depois que a ferramenta de IA virou rotina?",
+    commercialCta: "Converse com Fernando sobre formação, palestras e advisory para redesenhar o trabalho em equipes que usam IA.",
+    destination: "/contato/",
+  },
+  "balanco-de-carreira-separar-atividade-entrega-e-contribuicao": {
+    discussion: "Qual entrega deste ano mudou uma decisão da sua equipe, e quem ajudou essa mudança a acontecer?",
+    commercialCta: "Converse com Fernando sobre formação, palestras e orientação de liderança para desenvolver carreira em equipes que usam IA.",
+    destination: "/contato/",
+  },
   "o-que-um-erro-bem-discutido-pode-ensinar-a-lideranca": {
     discussion: "Que decisão de liderança mudou de fato depois da última revisão de um erro na sua equipe?",
     commercialCta: "Leve esta conversa à sua liderança: fale com Fernando sobre advisory, formação e palestras em aprendizagem organizacional e adoção de IA.",

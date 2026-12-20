@@ -65,24 +65,20 @@
     {
       "slug": "o-que-um-erro-bem-discutido-pode-ensinar-a-lideranca",
       "scheduledAt": "2026-12-16T09:00:00-03:00"
-    }
-  ],
-  "planned": [
-    {
-      "title": "Balanço de carreira: separar atividade, entrega e contribuição",
-      "scheduledAt": "2026-12-20T09:00:00-03:00",
-      "status": "planned"
     },
     {
-      "title": "Trabalho com sentido depois do entusiasmo com a ferramenta",
-      "scheduledAt": "2026-12-24T09:00:00-03:00",
-      "status": "planned"
+      "slug": "balanco-de-carreira-separar-atividade-entrega-e-contribuicao",
+      "scheduledAt": "2026-12-20T09:00:00-03:00"
     },
     {
-      "title": "Preparar o próximo ciclo sem transformar previsão em compromisso",
-      "scheduledAt": "2026-12-28T09:00:00-03:00",
-      "status": "planned"
+      "slug": "trabalho-com-sentido-depois-do-entusiasmo-com-a-ferramenta",
+      "scheduledAt": "2026-12-24T09:00:00-03:00"
+    },
+    {
+      "slug": "preparar-o-proximo-ciclo-sem-transformar-previsao-em-compromisso",
+      "scheduledAt": "2026-12-28T09:00:00-03:00"
     }
   ],
+  "planned": [],
   "ownerRole": "editorial-fernando"
 }
